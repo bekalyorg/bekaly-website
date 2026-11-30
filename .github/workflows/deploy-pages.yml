@@ -16,6 +16,7 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/bekaly-production'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Check site bundle
