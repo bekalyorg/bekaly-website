@@ -1,0 +1,28 @@
+name: Publish BEKALY website
+
+on:
+  push:
+    branches: [bekaly-production]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bekaly-pages-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/bekaly-production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check site bundle
+        run: test -s site/index.html && test -s site/assets/table-grapes.webp
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: e6bb284ff8b45bebab4caa8806fc7c39
+          command: pages deploy site --project-name=bekaly-website --branch=main

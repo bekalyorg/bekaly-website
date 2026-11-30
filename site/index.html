@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEKALY | Agricultural Innovation &amp; Commercial Partnership in Türkiye</title>
+  <meta name="description" content="Connecting global agricultural technologies with Türkiye's real field needs, regulatory expertise, and commercial channels. Creating Value Together." />
+  <meta property="og:title" content="BEKALY | Agricultural Innovation &amp; Commercial Partnership in Türkiye" />
+  <meta property="og:description" content="Connecting global agricultural technologies with Türkiye's real field needs, regulatory expertise, and commercial channels. Creating Value Together." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bekaly.org" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#032B4A',
+              light: '#093D66',
+              dark: '#021E35'
+            },
+            citrus: {
+              DEFAULT: '#FF8203',
+              amber: '#FFA909'
+            },
+            leaf: {
+              DEFAULT: '#589C25',
+              bright: '#66A821'
+            },
+            maquis: '#118056',
+            medblue: '#007EC2',
+            canvas: '#F7F9FB'
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Newsreader', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1E201F;
+      background-color: #FFFFFF;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .brand-gradient-bar {
+      background: linear-gradient(90deg, #589C25 0%, #118056 35%, #007EC2 68%, #FF8203 100%);
+    }
+    .hero-slide {
+      transition: opacity 1.1s ease-in-out, transform 8s ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-slide {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+    .timeline-line {
+      background: linear-gradient(180deg, #007EC2 0%, #118056 40%, #589C25 75%, #FF8203 100%);
+    }
+    .card-lift {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -10px rgba(3, 43, 74, 0.12);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-citrus selection:text-white">
+
+  <!-- Top Brand Accent Line -->
+  <div class="h-1 w-full brand-gradient-bar"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Official Logo (Exact Proportions: Wordmark on Desktop, Symbol on Narrow Mobile) -->
+      <a href="#home" onclick="switchView('home')" class="flex items-center focus:outline-none group" aria-label="BEKALY Home">
+        <img
+          src="data:image/png;base64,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"
+          alt="BEKALY"
+          class="hidden sm:block h-9 w-auto object-contain"
+        />
+        <img
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADcCAMAAAB55dztAAAA/1BMVEX/rgr/eAESg1oAfcFephcBkdf/egACc2f+pAJkqiMVfDEAbrRcnyN5egBbniQA/wAInWT/mAb//wD/lwUFcUkAmuUJdUxVqlX/AAARjm0Rj28AffgIdUwAjtMA//8Bj9QAa7IAqKoAAP8AbrT/dwH/dgA8ty4SnoAAa7N//wCrpgVjY2OncwoAfcEAfMIAPz8AP38A/3//wQsAAABXnCVjpiL/pwldoST/lwYAh8sMeE7/iAMAdboSimcAarARk3QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYKVp3AAAAQHRSTlP5/Pv+EvcGDBDqBAyfAl0BFZ8BX+kUXgMBXaEEnKEBXZ8DAV1joQT/0QIDAgWjYgQEAv8A/v7+/v7+/v7+/v79lNXzHgAAEpBJREFUeNrlnQlX20iwhQtjJNnGljEYTBxMgCSTzLx5W+OFGMj//1evqruttVdtQF6dmXOYTIbMx719q7olS8C6roB9PcL69jXAL7sveCNeqq9vQdw18IIFR0dvSQxvJzBWEAR/PvC3DPA39v8M+A1M/cbAR51HdffAR/nqehl3CjyOS8D7rpdxl8CxwtJH+46XcYfAfTY5Zf9RBO56GXcHPGb97Sn7uwS8P5oFiz8QOL66GmwnKoW7NXVnwEN2un0k4K9HJeIuTQ3dGfrx8bGvBsbetPjDgONxf6AF7rQ3QYeGfhwwBA4UwB0u426Ar9gE9UXgeKwG3gfB7A8ClobeIvBCAYy8+7OuJIbuDM3XcBwo+hLVOYv+GGCR0AJ4XAbei+poF9EBcHzFDU2enrB+UIppCdyRqaFDQxPwMCoC7w/VjamhQ0M/4iw9DAqptU8r6iKp2we+igfbFPjnTAu868TUrQNjC94mCg/6bLFgGoFR4g5M3TbwOE4MLWM6Yt/2at49dGBqaF3g020OmGJaB4ymjj44cNbQMqazwPtiRa0v43aBcabMGppS63s2pou8O2hd4naBh3lDE3A/E9Mlgfe787YlbhW4LzZJGWCMaYYxvdcBUzMOPiyw3CQ95mN6FhxiWsXbem5Bh4YmiTMxvVfWruUJs0XgzEyZi+nIDNxyM24RODNTqmJ6r6mWTd0ecKEFpzFNhx57A/Cu1WbcGnBhpszGNE8tLS+aehF9QOCrcmIRsDz02O/1Au9aza22gEstuBDTJl40dXvNuCVgVQvmtebTdGQBbjG3WgIeKg1NwBjTOFyaeds0dTvAqhacAP9kMwZmXmrGi48EfMUGaoExpocU02cW4E1rxz3QDu9Ew8tjGqfpczMv5dYi+DDAw7HO0ElMW4E3beUWdJlYxCtiOrAJvNu0lFvQhqH1Am+3FNO4isHCy5vx7IMAa1qwWMIIPEbtzqzALeUWtGDoid7QqPDgimL63CrwbtPKMXXjwOpNQ8KLxc+mXYAhihbvH/jKlFhUax7TkZW3pdyCxnknFoExpr8vSqm1U9UmmgXvHFi7acgAn+JWqpRaauAWmjF0bGgO/JOGy52VtxVTNws8ZrbEopjuM1ZMLR1w8yd60LXA2/WWT9ORA28bpoaGE8vKK2J6wSJw4N1tNk1vIqCjxMrwUkxTau2swJtN8xJD1wKv1zyms6ll0Ber4dxqENg+Y2WAMbV2doGpGs4t6DaxkBdjekzTdOQm8Aaalbg54L51xpICrzG1ULMIdi68WI3OW80BOyaWAO6nqWXlhUZzC7pOLKoJ7iEDuYjtAm8a3Sc2BWw6xyoKPJhwhaOdk8Ck8ez9ATsmlgA+RYVnmFo7N4EbzS1oKrEcBF4fik550NOwcxOYTN1Ya4LWBd6WgakvidHDkbfB3ILOE0vEdCxGD0fgBltTI8CxR0uSwGM+ejjzNicxtCywkpcD0yU1Z2AcMBsibgLYaYhel4BpEbvybqCp1gSdJxaFVp/+M1rErrzNtSbouiWJPixiOvIBbmjX1AjwYOtlaD54MO0i3mx0EgfvAtg7sQiYe1qziHXA0EhrggZakmdiiVlau4g3umqmNdUGHnoLTMDS0pEPLzTSmqC9lqTjFfthnacNvI1IDB20pHUZOJbA5xsPgaGJ1gSttSS9wIPDfx2VPW3kpdxavC3wP/HAW+BDSNOHASI/3gYkhq4TKw1pLvHZxt3QXOK6d2FCSy1Jz5tmVnkR23gbaE3QtsDrtTazStPlxg6Mq3j2ZsCVWtJ6MOCT9IEYNu4CQwPTB7TSkkyGTjOr6GkH3vq7Jmi3JSkMvZ7kgCOPxDqM1Iu3Af5Hf8usEThdwjRezhJPO/HWlhhqGLpSYuUcnfW0PbHkP9Y7s4UaLWlQoSVlu3De044C89wK3gBY35LMhhbnWWVPO/PWPLOtCjyMqyUWNqW8H6WnNx7AtVoTdNqSSo5OPO0jcK3LiRWB9TdkWQxddLScPVwTq77EULUlWQVeOzlaetpP4DqtqRpwv2pilRwtPO3JSxciqk4f1YAdWpLa0IOSo8Ue0Ru48pktdNqS5BF8QeLFuS9vjSvGVYD122BbYikcLc49PBKr5vQBlQSullg8oxUVaDxtErjy9FEBWL8Ntgp8ylTE2FX9eau2pgrAV3UE/qmWGLyB6T7bqBPgvn3mWGsFVvLSNRd/3or32foDa2cOq6ExssbKb7lYRF6JVWfABH+BJ1UFHvRjzTfFVgy+AuNvqXLvuDfweDyoLnBf802DksQOvNVupQbvljSpxktTVqxTuCyxEzBEQdvA8fj7oGJCa3qSWmInXpI4aBm4nsBj/TcuSOzGu6nwqAA/4HhYtSWpx+jMSU9OYkeBdxUkhoYFXmvLKHBeYkdeMWDOWgTWHmRt661gcZgXbbyBK0jsBXxlnTkqC5yV2J13t9n57iF8gMdWgdeVBcagTiR2563wwXloQOBtEwKnEoMXsK/EHsDak8pGBE4k9uL1/zgmvBuBucT/6w2885QYOhB4MKB3tNhrFkRn4M3rKTF0I/Bs7PinHJA3rry+j+1xBtbt+7dOK/hvtz+EzBlF5y7QVT9UDe6Otgi8Nq1g53FI3PcenSP0xsScf4iNx2EPdCCwvJfUsRaR3PRJpe3AXhJDPYFdeNf9caz/xqtwGoqaii/uwjCeReIhLWhvEtoisNeTMKEhgdcmgXU9GPG0/yKMg0jaG5nNvD4SOwL/U13gQV+d0FMBO51eX39K6/r6ejqd8n+DUs8k81kBuXTTsft5Hji2pMm2SYHj6R2Hvf7U+62oHoIL6nCKQpeQy7eVu0/U4LiCB9vKLanEG065smpYUX/9hdTXgnnFSOfozATsLjHUEHjr1JKKM8c0I+0Llhl6yr3N6B7aBFn1yRBniaEJgY2G/ruM++lFwr4YiQn6d490/p9QzCRntOdXAjs/+hOcInpSObHyhsb/9/C6l6W1IiMzyYx5TosZE1vNuwNHiaGywG6Gzl5NOuC+KMqOPOXIXOQ6EkN9gR0NTT1Xh+uGfLcipnMNsaPE0KLAuZPZKcd9MZYdmeHGKDqrs4qhdkSvXbb9IUXVbwuvAzLaRCuyW1BDiwKnhh6yEJP5xalMyNf0owsiDbGTxFBNYK+RA0eHac8R14KMIt/xeySg6rgFNQU2zdDycjCt3hfP0jMLkdUL2WXcgrYETjrSkFbvi3f91kFzkXE/qCB2kRjaElgu4FVI8vYaExht3ZuSxgt2VmnTBFV6sPsCDpkvLx+xe4d9Ii/8Mr/RIOJZUCJ2es0cVDjocL90xtO5x8uRFlmv5dawsOfI7iWvBXHhs6n7vcPpFtgOOraVDqL745lYvj3J64CMtIdtMOMnPsnZD/69YnIDnRIvgsInzJ3eJAhtCCw/XTjE2SpfxpCS+99pOFUd/MR06pMyEzHLE/OHVVnPqMFbYAdDi2PKMq8W+bfYBWYPuVbL+Wg5kjUfhff8F+/E9pITT/PEjq/ysQCbBLYc6ih5lcy4cAk3nK4k6mh0pzjYG42W98RMY+r177+4xlH6ofrDK8gsEoPvUaX9dqxTyXvZ01UB+NO1GMe4hKOl+MPn89vb2xte+MV8Ppe/uhL7LlRZruOzHK9VYvA9qmyAN8/MccXplRAWUW9uTgr19HRyc8upl8i8IuQeJz5onL5lziwxNCsw8o5porTxJsi9a3mot5qTtCjrTZFUFP+aoOl3LdEK8qc0CwJ6EJnzC7nA73Kh3dB8S8h5f9mRCZfUuufazW9Lwia8CfUTZ17NWZheR4fcs6rNN/aA3/Vghzui++681yGLKa1GGtoC7gH66Yb/eNhKErMcseVdkVBNYD3v8MBrAcaRKuSuXM41tEpcwYwyoy1GyZ0D0W6Xk3hRAVj5Ej+nz3DgpEu8v4zIL3Rigz+c5YpwT058eIW3EXkZJhpniM0SQ4MCC94w4TUxX9NtbmyJQTW/8caVzIg8OhCfZySGwCAxNCewaEh5XjXyC+7w4pAt76rj8qK1PJKuPneUGBoTWPDi/ugix6tixtWLv29eE5fW8u1IEudeKwCBN7DqpjvL52RPY2rAYfi5xFtE5qc097Vxha/n7J4a+CJHbDjOA91ts+X3rFo+CM2vmg2ZkjfHTPJiS2kAV/g6ZHMxgKTNyXAorwaOTStYw8vMvBwZ//o0JN4wvJWT4jxtSU9VeLnII5Z7JrnpffPgel+09ZP9cuD4Zape75LSik/MYmckhgcJ/VSxbtn8nrfjBFh/EKCxdH+w9UosR16eVrLu5nyDdB/OR6uEuTIxfa/sW5y0WwjwFXitffgKBm/PLK+ws+pWHuHum8rEN/iDy7Vj7RZCA1wUeGt/2Aw2YFc7q+r+bl4H+WbElrnmFC1mzsCKkx37o0hCVQPO8Ya2+9NWmD23NYhHPKqTzhQ4A5eHDjvvcGjkNdg5d4wzJ5GrEZ8QcRrVEDgrXJ4qjU+L4rzoVXNDumQsdLlePa8uMidOo1ozfIDL0GF/OpalAV+Ezrdbru7YvCrxkt2lUa3pTOAwdJgef+bE+zn0ub0U4+fmpI6r5dvJAmVnAoeeZOQdx5YG7G7nlBhtXZV4mRCrOxPYe5JZXyvvhZe8si2z2yq8x5w4iWrlPbZgPavcGp/IKXhNdh5689JZLJtXJV6t+LtgjzSdCaw9qQ5v75evnWsRHx8fP/27vLvnb2U/2h+pXowJtp5k4v1p461g53Qhz0+8cTkxD66v+6Oj/VfFKgZLZGkNnegbNpXOpY7sRXx8qKcHNsJ8/oYSf1N4uggcF/ZJBt6fMyNvdTsftlMexMeZQuL5LIgANQ7KxGC+xUH7EPCDn0OTnaesVt2x0Yk/LxZGNQUXedoGXLwCrue1+Lmenf2IC7jPT8ejpQyu8kANxsiqzFvXzkly2YmPS/UsgwuXcdnTYBqjDa8tMOYz2bkBXBdiBS4WBRfOH6rYKq7hx639vRQTumhg4m3Czkk/NhGrcZ+fj4+RmC/j0lMgwNCTNC9aOdzBcdmunRPi5YknLicerUIydcnToB+jNYamN48aeLmdY8YaJL67ccNNeZH4CxuNo9nRNxNw4WhHx9vntyhctm/n1NU3DrzP+XoSpi55GrRjtFrg5HyjCzvriY9tvKgxBt6CBYbQKuz8Na/C4ud1Gt7G7Xw46roPbzxxEfjHcrkyjpb5yFK9zG7Qp/WLntXoW20r6LJBDtmNH65cxsZJKzdGq3hP+Q0NUxZedGfn9AT3lra77rhE/HC4YK4E7qsFzvAODxeA1fLWnp0tI8h/ErE7LtXoPtQD5yJLIfCEiRuS1OPkxSVrlfdA7MXLTa0Dzo3RSl7TOInyhkPGWiZeFoifbYWmDnXAucgq8/ZlO7rU4LYsbzpY+/CSqdlSA5yNrNL7cwfGdnTJ2JB1USNqyD642JuKEoMqsoq8Ip7RtZ81bg4Z64g4/Pfp+NkVV5XUoIisoqFPGX0iRx3P7YdVfgRZYXQh8bN7FUwtgWeZyCoaesLGMx3v5X+xacw6rPs5ezh+csd9ff6Rl1gCf884WvGGc01cUViFrOPChexB/PqKpr4rA8fpq8ByAifTpIKXcIes+0Lif59ccbFw/FgWgbMbw5QXiU/Hcrr6rFq8YczeovB//8Eltl5FPX/JSgzFs6wc74QGklgxPV9cDk03bLS9kF1s/ZrUc9bUUDjLyhqaum+stPPlWyzegq2/GEV+zdUobZxQmLIyvKd8+Q7Lm8GOBqs6ts7zoqmXOeD080kZ3gn9+jAs2fmtskph6y+ahvxaqnT8gNy+IceL3XfI7Xzx/nDljQKjH8cuuK+vP0aj+xQYHb3OA5Odk3S+KJg5Zu+kUOT/fiiK/KoszK15Flg24bydw6y8FwfcIXtHRSJ/Obbi8tySzRi4o3MrmI7ax+OsvBcJbsjeWSHyQ+LrV0MdzgKAxsrTdZaX25n6zgWS8jpMke8Ol7YTSxFer2beJLfI0nInnLXzlDejA+7F5XvFTXz9fPxqK/GRXEjHyu32ccuHjSGtXikviXv57tZuKbwI2aIwmjrkwEPpaOTlszPhhkLeX1JcfrXwPVfohMx3xhDLsRL/Xm/RzjRqXB5wP18O37GXc5PXkpBf7bkFyU6Yp9VwKN2MyJ+FuB8BN4v8bM4tuJKO5vJ+Z3IjeCGsHH4UWoFMxn74YZB5FK5ARhalFdn380VKO2UfrfgHc0dftMxoauACczv/5LiSlpv7A9Y9zcyjhy/a3AKKLG5ngStpQ/Zxiz7DScw/lBLDRMxW34fI+wfQSpn5UKWCfoBHGp35dYU/hDbPjNB5ajil0Vncrxb+KbRJhIn9AlIfsH98+T8elA5cvDgdigAAAABJRU5ErkJggg=="
+          alt="BEKALY"
+          class="block sm:hidden h-8 w-auto object-contain"
+        />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-navy">
+        <a href="#approach" onclick="switchView('home')" class="hover:text-medblue transition-colors">Our Approach</a>
+        <a href="#focus" onclick="switchView('home')" class="hover:text-medblue transition-colors">Focus Areas</a>
+        <a href="#founder" onclick="switchView('home')" class="hover:text-medblue transition-colors">Founder &amp; Team</a>
+        <button onclick="switchView('partner')" id="nav-partner" class="hover:text-medblue transition-colors">Partner With Us</button>
+        <button onclick="switchView('contact')" id="nav-contact" class="hover:text-medblue transition-colors">Contact</button>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center space-x-3">
+        <a href="https://calendar.app.google/VxsxmQpFeaDoKFWw6" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center px-3.5 py-2 text-xs font-semibold text-navy border border-navy/20 rounded-lg hover:border-medblue hover:text-medblue transition-colors">
+          <svg class="w-3.5 h-3.5 mr-1.5 text-medblue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Schedule a Meeting
+        </a>
+        <button onclick="switchView('partner')" class="inline-flex items-center px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-citrus hover:bg-citrus-amber rounded-lg shadow-sm transition-all">
+          Partner With Us
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN HOME VIEW ==================== -->
+  <main id="view-home">
+
+    <!-- 01. HERO SECTION -->
+    <section id="home" class="relative overflow-hidden bg-navy text-white min-h-[82vh] flex items-center">
+      <!-- Dynamic Photography Background Layers -->
+      <div id="hero-slides" class="absolute inset-0 z-0">
+        <!-- Slide 1: Aegean Vineyards -->
+        <div class="hero-slide absolute inset-0 opacity-100 scale-100" data-slide="0">
+          <img src="assets/table-grapes.webp" alt="Aegean Table Grape Vineyards" class="w-full h-full object-cover opacity-35" />
+        </div>
+        <!-- Slide 2: Western Mediterranean Greenhouse -->
+        <div class="hero-slide absolute inset-0 opacity-0 scale-105" data-slide="1">
+          <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&amp;fit=crop&amp;w=1920&amp;q=80" alt="Protected Greenhouse Cultivation" class="w-full h-full object-cover opacity-35" />
+        </div>
+        <!-- Slide 3: Citrus & Fruit Orchards -->
+        <div class="hero-slide absolute inset-0 opacity-0 scale-105" data-slide="2">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=1920&amp;q=80" alt="Turkish Agricultural Fields at Sunrise" class="w-full h-full object-cover opacity-35" />
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/50"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm mb-6">
+            <span class="w-2 h-2 rounded-full bg-leaf-bright"></span>
+            <span class="text-xs font-semibold tracking-wider uppercase text-slate-200">Agricultural Innovation Initiative &bull; Türkiye</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] mb-6">
+            Connecting Innovation.<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-citrus-amber via-citrus to-leaf-bright">Advancing Agriculture.</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-slate-200 leading-relaxed mb-4 font-normal">
+            <span class="font-serif italic text-2xl text-white">Agriculture First. Innovation with Purpose.</span> — Bridging proven global agricultural technologies with Türkiye’s real field needs, regulatory discipline, and commercial channels.
+          </p>
+
+          <p class="text-sm text-slate-300 mb-9 max-w-2xl">
+            Built on Science. Proven in the Field. Focused on marketable yield, consistent crop quality, and sustainable net profitability.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <button onclick="switchView('partner')" class="px-6 py-3.5 bg-citrus hover:bg-citrus-amber text-white font-semibold rounded-lg shadow-lg shadow-citrus/25 transition-all text-sm sm:text-base">
+              Bring Your Innovation to Türkiye &rarr;
+            </button>
+            <a href="#approach" class="px-6 py-3.5 bg-white/10 hover:bg-white/15 text-white border border-white/25 font-semibold rounded-lg backdrop-blur-sm transition-all text-sm sm:text-base">
+              Explore Our Approach
+            </a>
+          </div>
+
+          <!-- Slide Controls & Reduced Motion Toggle -->
+          <div class="mt-12 flex items-center space-x-4 text-xs text-slate-300">
+            <div class="flex space-x-2" id="slide-dots">
+              <button onclick="goToSlide(0)" class="w-8 h-1.5 rounded-full bg-citrus transition-all" aria-label="Slide 1"></button>
+              <button onclick="goToSlide(1)" class="w-8 h-1.5 rounded-full bg-white/30 hover:bg-white/60 transition-all" aria-label="Slide 2"></button>
+              <button onclick="goToSlide(2)" class="w-8 h-1.5 rounded-full bg-white/30 hover:bg-white/60 transition-all" aria-label="Slide 3"></button>
+            </div>
+            <span id="slide-caption" class="text-slate-300">Aegean Table Grape Production</span>
+            <button onclick="toggleSlidePlay()" id="slide-pause-btn" class="underline hover:text-white ml-2">Pause</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. INSTITUTIONAL PILLARS (B2B TRUST FOUNDATION) -->
+    <section class="bg-canvas border-b border-slate-200/80 py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="bg-white p-7 rounded-xl border border-slate-200/80 card-lift">
+            <div class="w-10 h-10 rounded-lg bg-leaf/10 text-leaf flex items-center justify-center font-bold text-sm mb-4">01</div>
+            <h3 class="text-lg font-bold text-navy mb-2">Three Generations of Agricultural Roots</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Grounded in real farming heritage — understanding grower economics, input cost pressures, harvest timing, and field realities from the inside out.
+            </p>
+          </div>
+          <div class="bg-white p-7 rounded-xl border border-slate-200/80 card-lift">
+            <div class="w-10 h-10 rounded-lg bg-medblue/10 text-medblue flex items-center justify-center font-bold text-sm mb-4">02</div>
+            <h3 class="text-lg font-bold text-navy mb-2">16+ Years of Agribusiness Leadership</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Spanning field sales, country-level marketing leadership, European portfolio strategy, and biological market entry across Türkiye.
+            </p>
+          </div>
+          <div class="bg-white p-7 rounded-xl border border-slate-200/80 card-lift">
+            <div class="w-10 h-10 rounded-lg bg-citrus/10 text-citrus flex items-center justify-center font-bold text-sm mb-4">03</div>
+            <h3 class="text-lg font-bold text-navy mb-2">Strict Four-Stage Selection Filter</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Every candidate technology is rigorously screened for Turkish regulatory feasibility, proven agronomic value, operational fit, and commercial viability.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. OUR APPROACH: TWO-WAY EXPLORATION & TECHNOLOGY SCOPE -->
+    <section id="approach" class="py-20 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14">
+          <span class="text-xs font-bold uppercase tracking-widest text-maquis">Our Approach &amp; Model</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-4">Connecting Global Innovation with Real Agricultural Needs</h2>
+          <p class="text-base text-slate-600 leading-relaxed">
+            BEKALY is not a passive advisory desk. We operate at the intersection of international technology scouting and local agronomic execution — aligning suppliers, distribution channels, and capital toward measurable commercial outcomes.
+          </p>
+        </div>
+
+        <!-- Two-Way Split Diagram -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+          <div class="rounded-2xl bg-navy text-white p-8 sm:p-10 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-40 h-40 bg-medblue/20 rounded-full blur-3xl"></div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-citrus-amber mb-3">Supply &amp; Technology Side</span>
+            <h3 class="text-2xl font-bold mb-4">We Explore Innovation</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              We actively evaluate differentiated international technologies ready to enter or scale in Türkiye through structured distribution, project collaboration, or private-label frameworks.
+            </p>
+            <ul class="space-y-3 text-sm text-slate-200">
+              <li class="flex items-start"><span class="text-citrus mr-2.5 font-bold">&bull;</span><span><strong>Plant Nutrition:</strong> Nutrient use efficiency, specialty fertilizers, and targeted physiological support.</span></li>
+              <li class="flex items-start"><span class="text-leaf-bright mr-2.5 font-bold">&bull;</span><span><strong>Crop Protection:</strong> High-standard, resistance-conscious crop protection solutions.</span></li>
+              <li class="flex items-start"><span class="text-medblue mr-2.5 font-bold">&bull;</span><span><strong>Biological Solutions:</strong> Biocontrol agents, biostimulants, and residue-conscious IPM tools.</span></li>
+            </ul>
+            <p class="mt-6 pt-4 border-t border-white/10 text-xs text-slate-400">
+              *Areas currently under active evaluation and partnership development; not a listing of registered commercial inventory.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-canvas border border-slate-200 p-8 sm:p-10">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-maquis mb-3">Field &amp; Commercial Side</span>
+            <h3 class="text-2xl font-bold text-navy mb-4">We Understand Real Challenges</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+              Technology only succeeds when it solves an economic bottleneck on the farm and creates sustainable value for wholesalers, dealers, and professional growers.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-white p-4 rounded-xl border border-slate-200/70">
+                <div class="font-bold text-navy text-sm mb-1">Marketable Yield</div>
+                <p class="text-xs text-slate-600">Maximizing export-grade output per decare under real climatic pressure.</p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-slate-200/70">
+                <div class="font-bold text-navy text-sm mb-1">Consistent Quality</div>
+                <p class="text-xs text-slate-600">Caliber, firmness, coloration, brix, and strict MRL compliance.</p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-slate-200/70">
+                <div class="font-bold text-navy text-sm mb-1">Harvest Timing</div>
+                <p class="text-xs text-slate-600">Uniform maturity and optimized market supply windows.</p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-slate-200/70">
+                <div class="font-bold text-navy text-sm mb-1">Net Profitability</div>
+                <p class="text-xs text-slate-600">Disciplined input efficiency and predictable commercial return.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Stage Selection Discipline -->
+        <div class="bg-canvas rounded-2xl p-8 sm:p-10 border border-slate-200/80">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-citrus">Selection Discipline</span>
+              <h3 class="text-2xl font-bold text-navy mt-1">Four-Stage Evaluation Gate</h3>
+            </div>
+            <p class="text-xs text-slate-500 mt-2 md:mt-0 max-w-md">
+              We prioritize quality and proven agronomic merit over low-price commodity competition.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white p-5 rounded-xl border-t-4 border-navy shadow-sm">
+              <div class="text-xs font-extrabold text-navy uppercase mb-1">Gate 01 &bull; Mandatory</div>
+              <h4 class="font-bold text-base text-navy mb-2">Regulatory Feasibility</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">Legal registration, import pathways, and full compliance under Turkish fertilizer or crop protection legislation.</p>
+            </div>
+            <div class="bg-white p-5 rounded-xl border-t-4 border-leaf shadow-sm">
+              <div class="text-xs font-extrabold text-leaf uppercase mb-1">Gate 02 &bull; Science</div>
+              <h4 class="font-bold text-base text-navy mb-2">Proven Agronomic Value</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">Scientific foundation and verifiable field performance delivering tangible yield, quality, or resilience benefits.</p>
+            </div>
+            <div class="bg-white p-5 rounded-xl border-t-4 border-medblue shadow-sm">
+              <div class="text-xs font-extrabold text-medblue uppercase mb-1">Gate 03 &bull; Field Fit</div>
+              <h4 class="font-bold text-base text-navy mb-2">Practical &amp; Operational Fit</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">Formulation stability, shelf life, ease of application, safety, PHI/MRL profile, and channel compatibility.</p>
+            </div>
+            <div class="bg-white p-5 rounded-xl border-t-4 border-citrus shadow-sm">
+              <div class="text-xs font-extrabold text-citrus uppercase mb-1">Gate 04 &bull; Viability</div>
+              <h4 class="font-bold text-base text-navy mb-2">Commercial Sustainability</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">Long-term economic sustainability across supplier, distribution partner, and grower value chains.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. FOCUS AREAS: 8 CHALLENGES & GEOGRAPHIC FOCUS -->
+    <section id="focus" class="py-20 lg:py-24 bg-canvas border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-medblue">Agronomic &amp; Geographic Scope</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-4">Eight Economic Problem Domains</h2>
+          <p class="text-base text-slate-600">
+            Our scouting and partnership agenda is structured around eight core agricultural challenge categories that directly govern farm economics.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 card-lift">
+            <span class="text-xs font-bold text-medblue">01</span>
+            <h4 class="font-bold text-navy mt-1 mb-1.5">Climate Resilience</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Mitigating abiotic stress from heatwaves, drought, salinity, frost, and extreme weather volatility.</p>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 card-lift">
+            <span class="text-xs font-bold text-leaf">02</span>
+            <h4 class="font-bold text-navy mt-1 mb-1.5">Plant Health &amp; Protection</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Integrated disease, pest, nematode, and resistance management solutions.</p>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 card-lift">
+            <span class="text-xs font-bold text-maquis">03</span>
+            <h4 class="font-bold text-navy mt-1 mb-1.5">Nutrition &amp; Resource Efficiency</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Enhancing nutrient uptake, fertigation efficiency, and performance in challenging soil pH conditions.</p>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 card-lift">
+            <span class="text-xs font-bold text-citrus">04</span>
+            <h4 class="font-bold text-navy mt-1 mb-1.5">Soil &amp; Root Health</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Supporting rhizosphere vitality, organic matter function, and water retention capacity.</p>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 card-lift">
+            <span class="text-xs font-bold text-leaf">05</span>
+            <h4 class="font-bold text-navy mt-1 mb-1.5">Crop Productivity</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Optimizing flowering, pollination, fruit set, and preventing physiological drop.</p>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 card-lift">
+            <span class="text-xs font-bold text-citrus">06</span>
+            <h4 class="font-bold text-navy mt-1 mb-1.5">Quality &amp; Marketability</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Improving fruit size, firmness, coloration, taste profile, and pack-out rates.</p>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 card-lift">
+            <span class="text-xs font-bold text-medblue">07</span>
+            <h4 class="font-bold text-navy mt-1 mb-1.5">Harvest &amp; Postharvest</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Extending shelf life, cold-chain resilience, and meeting international export MRL standards.</p>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200/90 card-lift">
+            <span class="text-xs font-bold text-navy">08</span>
+            <h4 class="font-bold text-navy mt-1 mb-1.5">Farm Profitability</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Optimizing input cost-to-return ratios and sustainable net grower income.</p>
+          </div>
+        </div>
+
+        <!-- Geographic & Crop Focus Editorial Mosaic -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-center">
+            <span class="text-xs font-bold uppercase tracking-widest text-citrus mb-2">Geographic &amp; Crop Priority</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-navy mb-4">Strong Initial Entry in Aegean &amp; Western Mediterranean — Open Across Türkiye</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Türkiye is our primary long-term market. We initiate with deep field proximity in two high-value horticultural hubs while maintaining nationwide openness across arable and specialty crops.
+            </p>
+            <div class="space-y-4 text-sm">
+              <div class="p-4 rounded-xl bg-canvas border-l-4 border-leaf">
+                <div class="font-bold text-navy">Aegean Region (Primary Entry Hub)</div>
+                <p class="text-xs text-slate-600 mt-1">Table grapes as flagship entry crop, alongside open-field vegetables, stone/pome fruits, and industrial arable crops.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-canvas border-l-4 border-medblue">
+                <div class="font-bold text-navy">Western Mediterranean — Kumluca &amp; Coast</div>
+                <p class="text-xs text-slate-600 mt-1">Protected greenhouse vegetables (tomato, pepper, cucumber, eggplant) alongside citrus, pomegranate, and banana.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-canvas border-l-4 border-citrus">
+                <div class="font-bold text-navy">Nationwide Commercial Scope</div>
+                <p class="text-xs text-slate-600 mt-1">Wheat, maize, sunflower, sugar beet, apple, cherry, peach, hazelnut, and high-value regional crops through wholesalers and project partners.</p>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-6 grid grid-cols-2 gap-2 p-2 bg-slate-100 min-h-[360px]">
+            <img src="assets/table-grapes.webp" alt="Aegean Table Grapes" class="w-full h-full object-cover rounded-xl" />
+            <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Greenhouse Tomatoes" class="w-full h-full object-cover rounded-xl" />
+            <img src="https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Mediterranean Citrus" class="w-full h-full object-cover rounded-xl" />
+            <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Turkish Arable Crops" class="w-full h-full object-cover rounded-xl" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. FOUNDER & TEAM / CAREER MILESTONES SECTION -->
+    <section id="founder" class="py-20 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14">
+          <span class="text-xs font-bold uppercase tracking-widest text-citrus">Founder &amp; Team</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-4">16+ Years of Progressive Agribusiness Leadership Leading to BEKALY</h2>
+          <p class="text-base text-slate-600 leading-relaxed">
+            While BEKALY is built as an enduring institutional brand rather than a personal agency, its strategic execution is anchored in progressive commercial, marketing, and market-development leadership across global crop protection and biological innovators.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Column: Founder Profile Card & Team Structure -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-navy text-white rounded-2xl p-8 shadow-lg">
+              <div class="flex items-center justify-between mb-5">
+                <span class="px-3 py-1 rounded-full bg-citrus/20 text-citrus-amber text-xs font-bold uppercase tracking-wider">Founder &amp; Initiative Lead</span>
+                <a href="https://www.linkedin.com/in/musaengin" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-semibold text-white bg-white/10 hover:bg-medblue px-3 py-1.5 rounded-lg transition-colors">
+                  <svg class="w-3.5 h-3.5 mr-1.5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                  LinkedIn
+                </a>
+              </div>
+
+              <h3 class="text-2xl font-extrabold mb-1">Musa Engin</h3>
+              <p class="text-sm text-citrus-amber font-medium mb-4">Agricultural Engineer (Ege University) &bull; İzmir, Türkiye</p>
+
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Over 16 years of hands-on agribusiness leadership spanning field sales, country-level portfolio &amp; marketing management, European crop team alignment, and biological market development in Türkiye.
+              </p>
+
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="text-xs px-2.5 py-1 rounded bg-white/10 text-slate-200">Commercial Strategy</span>
+                <span class="text-xs px-2.5 py-1 rounded bg-white/10 text-slate-200">Go-to-Market</span>
+                <span class="text-xs px-2.5 py-1 rounded bg-white/10 text-slate-200">Portfolio Leadership</span>
+                <span class="text-xs px-2.5 py-1 rounded bg-white/10 text-slate-200">Crop Protection &amp; Biologicals</span>
+              </div>
+
+              <div class="pt-5 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                <span>Direct Contact:</span>
+                <div class="space-x-3">
+                  <a href="/cdn-cgi/l/email-protection#6e070008012e0c0b050f021740011c09" class="underline hover:text-white">Email</a>
+                  <span>&bull;</span>
+                  <a href="https://wa.me/905364045307" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">WhatsApp</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Team & Partnership Architecture Note (Version C Compliant) -->
+            <div class="bg-canvas rounded-2xl p-6 border border-slate-200">
+              <div class="flex items-center space-x-2 mb-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-maquis"></span>
+                <h4 class="font-bold text-navy text-sm uppercase tracking-wide">Team &amp; Collaborative Network</h4>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                BEKALY operates with an agile, lean core structure designed to scale alongside commercial traction. Strategic co-founding, technical agronomy, regulatory, and commercial channel partnerships are actively structured around specific product and market milestones — without overstating unfinalized corporate appointments.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Visual Career Milestones Timeline -->
+          <div class="lg:col-span-7">
+            <div class="relative pl-8 sm:pl-10 space-y-6">
+              <!-- Vertical Gradient Line -->
+              <div class="absolute left-3 sm:left-4 top-2 bottom-2 w-0.5 timeline-line rounded-full"></div>
+
+              <!-- Milestone 1: 2010 - 2017 -->
+              <div class="relative bg-canvas p-5 rounded-xl border border-slate-200/80 card-lift">
+                <div class="absolute -left-[27px] sm:-left-[31px] top-6 w-3.5 h-3.5 rounded-full bg-medblue ring-4 ring-white"></div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-bold text-medblue uppercase tracking-wider">2010 &ndash; 2017 &bull; Field &amp; Channel Foundation</span>
+                  <span class="text-xs font-semibold text-slate-500">BASF &amp; Stoller Türkiye</span>
+                </div>
+                <h4 class="font-bold text-navy text-base">Area Sales &amp; Technical Field Development (Aegean)</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                  Built deep commercial relationships across wholesalers, dealers, and professional growers in the Aegean region; led field demonstrations, farmer meetings, and regional sales execution.
+                </p>
+              </div>
+
+              <!-- Milestone 2: 2017 - 2023 -->
+              <div class="relative bg-canvas p-5 rounded-xl border border-slate-200/80 card-lift">
+                <div class="absolute -left-[27px] sm:-left-[31px] top-6 w-3.5 h-3.5 rounded-full bg-maquis ring-4 ring-white"></div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-bold text-maquis uppercase tracking-wider">2017 &ndash; 2023 &bull; European &amp; National Crop Strategy</span>
+                  <span class="text-xs font-semibold text-slate-500">BASF Agricultural Solutions</span>
+                </div>
+                <h4 class="font-bold text-navy text-base">Country Crop Marketing Manager &ndash; Grapes &amp; Fruit | Türkiye</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                  Directed country-level marketing strategy, portfolio positioning, and product lifecycle management for grapes and fruit crops while collaborating with European portfolio teams.
+                </p>
+              </div>
+
+              <!-- Milestone 3: 2023 - 2025 -->
+              <div class="relative bg-canvas p-5 rounded-xl border border-slate-200/80 card-lift">
+                <div class="absolute -left-[27px] sm:-left-[31px] top-6 w-3.5 h-3.5 rounded-full bg-leaf ring-4 ring-white"></div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-bold text-leaf uppercase tracking-wider">2023 &ndash; 2025 &bull; Country Management &amp; Full Portfolio</span>
+                  <span class="text-xs font-semibold text-slate-500">ADAMA Ltd.</span>
+                </div>
+                <h4 class="font-bold text-navy text-base">Country Marketing Manager &ndash; Türkiye</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                  Member of the Türkiye Management Team; led the national marketing function across the complete crop protection portfolio, overseeing new product launches and go-to-market execution.
+                </p>
+              </div>
+
+              <!-- Milestone 4: 2025 - 2026 -->
+              <div class="relative bg-canvas p-5 rounded-xl border border-slate-200/80 card-lift">
+                <div class="absolute -left-[27px] sm:-left-[31px] top-6 w-3.5 h-3.5 rounded-full bg-citrus-amber ring-4 ring-white"></div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-bold text-citrus uppercase tracking-wider">2025 &ndash; 2026 &bull; Biologicals &amp; Market Entry</span>
+                  <span class="text-xs font-semibold text-slate-500">BioWorks Europe (BioFirst Group)</span>
+                </div>
+                <h4 class="font-bold text-navy text-base">Country Sales &amp; Market Development &ndash; Türkiye</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                  Spearheaded Turkish market entry strategy, field trials, distributor evaluation, and international alignment for biological crop protection technologies.
+                </p>
+              </div>
+
+              <!-- Milestone 5: As of 2027 - Venture Launch -->
+              <div class="relative bg-gradient-to-br from-navy to-navy-light text-white p-6 rounded-2xl border-2 border-citrus shadow-md">
+                <div class="absolute -left-[29px] sm:-left-[33px] top-7 w-4 h-4 rounded-full bg-citrus ring-4 ring-citrus/30"></div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded bg-citrus text-white text-xs font-extrabold uppercase tracking-wider">As of 2027 &bull; Venture Launch &amp; Company Establishment</span>
+                  <span class="text-xs font-semibold text-citrus-amber">BEKALY &bull; Türkiye</span>
+                </div>
+                <h4 class="font-bold text-lg text-white">Founding BEKALY &mdash; Independent Agribusiness Venture</h4>
+                <p class="text-xs text-slate-200 mt-2 leading-relaxed">
+                  Channeling 16+ years of commercial, regulatory, and field leadership into an independent venture dedicated to connecting global agricultural innovations with Türkiye’s growers, channels, and commercial opportunities.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. DUAL GATEWAY CTA & DIRECT EXECUTIVE CHANNELS -->
+    <section class="py-16 bg-canvas border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          <div class="bg-navy text-white p-8 rounded-2xl flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-citrus-amber">For International Technology Producers</span>
+              <h3 class="text-2xl font-bold mt-2 mb-3">Bring Your Innovation to Türkiye</h3>
+              <p class="text-sm text-slate-300 mb-6">Explore coordinated market entry, regulatory navigation, field validation, and commercial channel development without immediate local subsidiary overhead.</p>
+            </div>
+            <div>
+              <button onclick="switchView('partner')" class="px-5 py-3 bg-citrus hover:bg-citrus-amber text-white text-sm font-semibold rounded-lg transition-colors">
+                Explore Producer Partnership &rarr;
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 p-8 rounded-2xl flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-maquis">For Distributors, Growers &amp; Strategic Partners</span>
+              <h3 class="text-2xl font-bold text-navy mt-2 mb-3">Creating Value Together</h3>
+              <p class="text-sm text-slate-600 mb-6">Connect with our initiative regarding high-standard crop solutions, regional distribution collaboration, or strategic project partnerships.</p>
+            </div>
+            <div>
+              <button onclick="switchView('contact', 'ecosystem')" class="px-5 py-3 bg-navy hover:bg-navy-light text-white text-sm font-semibold rounded-lg transition-colors">
+                Connect With Our Team &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Communication Channels Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-wrap items-center justify-between gap-4">
+          <div class="text-sm font-bold text-navy">Direct Executive Channels:</div>
+          <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+            <a href="https://calendar.app.google/VxsxmQpFeaDoKFWw6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3.5 py-2 rounded-lg bg-citrus/10 text-citrus font-semibold hover:bg-citrus hover:text-white transition-colors">
+              Schedule a Meeting
+            </a>
+            <a href="https://wa.me/905364045307" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3.5 py-2 rounded-lg bg-leaf/10 text-leaf font-semibold hover:bg-leaf hover:text-white transition-colors">
+              WhatsApp
+            </a>
+            <a href="/cdn-cgi/l/email-protection#3a53545c557a585f515b56431455485d" class="inline-flex items-center px-3.5 py-2 rounded-lg bg-medblue/10 text-medblue font-semibold hover:bg-medblue hover:text-white transition-colors">
+              Email
+            </a>
+            <a href="https://www.linkedin.com/in/musaengin" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3.5 py-2 rounded-lg bg-navy/10 text-navy font-semibold hover:bg-navy hover:text-white transition-colors">
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== PARTNER WITH US VIEW ==================== -->
+  <section id="view-partner" class="hidden py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-6">
+        <button onclick="switchView('home')" class="text-xs font-semibold text-medblue hover:underline">&larr; Back to Overview</button>
+      </div>
+      <div class="max-w-3xl mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-citrus">Global Technology &amp; Input Producers</span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-navy mt-2 mb-4">One Partner. Complete Commercial Coordination in Türkiye.</h1>
+        <p class="text-base text-slate-600 leading-relaxed">
+          Entering Türkiye’s agricultural input market requires navigating complex regulatory frameworks, diverse microclimates, and relationship-driven distribution networks. BEKALY bridges international innovation with disciplined local execution.
+        </p>
+      </div>
+
+      <!-- 8 Value Propositions in 3 Strategic Columns -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-14">
+        <!-- Column 1 -->
+        <div class="bg-canvas p-7 rounded-2xl border border-slate-200">
+          <div class="text-xs font-extrabold uppercase text-navy mb-4 pb-2 border-b border-slate-200">01. Market Entry &amp; Regulatory</div>
+          <div class="space-y-5">
+            <div>
+              <h3 class="font-bold text-navy text-base mb-1">No Need for a Local Subsidiary</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Evaluate, position, and develop the Turkish market under structured partnership models without immediate local entity overhead.</p>
+            </div>
+            <div>
+              <h3 class="font-bold text-navy text-base mb-1">One Partner. Complete Coordination</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Coordinated alignment across regulatory pathways, registration, importation, pricing, positioning, and channel access.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="bg-canvas p-7 rounded-2xl border border-slate-200">
+          <div class="text-xs font-extrabold uppercase text-maquis mb-4 pb-2 border-b border-slate-200">02. Agronomic Validation &amp; Fit</div>
+          <div class="space-y-5">
+            <div>
+              <h3 class="font-bold text-navy text-base mb-1">Science-Driven Field Validation</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Technical assessment and targeted local field validation to build credible, evidence-based agronomic positioning.</p>
+            </div>
+            <div>
+              <h3 class="font-bold text-navy text-base mb-1">Right Positioning for the Right Market</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Matching each product to the exact crop problem, region, grower segment, and distribution channel.</p>
+            </div>
+            <div>
+              <h3 class="font-bold text-navy text-base mb-1">Deep Local &amp; International Experience</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Combining 16+ years of international agribusiness leadership with grounded knowledge of Turkish cropping systems.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="bg-canvas p-7 rounded-2xl border border-slate-200">
+          <div class="text-xs font-extrabold uppercase text-citrus mb-4 pb-2 border-b border-slate-200">03. Commercial Execution</div>
+          <div class="space-y-5">
+            <div>
+              <h3 class="font-bold text-navy text-base mb-1">Beyond Market Entry. Commercial Results</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">We measure success by sustainable commercial traction and real channel adoption — not merely reports or registrations.</p>
+            </div>
+            <div>
+              <h3 class="font-bold text-navy text-base mb-1">Agile, Direct &amp; Transparent Execution</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Direct access to decision-makers with honest, transparent communication on opportunities, risks, and timelines.</p>
+            </div>
+            <div>
+              <h3 class="font-bold text-navy text-base mb-1">Flexible Models &amp; Infrastructure Access</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Distribution, project-based co-development, or private-label options, with contractual access to established commercial infrastructure.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Distributor Value Proposition Strip -->
+      <div class="bg-navy text-white rounded-2xl p-8 sm:p-10 mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-leaf-bright">For Turkish Distribution Partners &amp; Wholesalers</span>
+        <h3 class="text-2xl font-bold mt-1 mb-6">Differentiated Portfolio &amp; Mutual Commercial Gain</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+          <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+            <h4 class="font-bold text-citrus-amber mb-1.5">High-Standard Differentiated Products</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">Solutions selected for genuine grower demand and field efficacy rather than low-price commodity competition.</p>
+          </div>
+          <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+            <h4 class="font-bold text-citrus-amber mb-1.5">Sustainable Commercial Value</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">Commercial structures designed around healthy inventory turnover, channel protection, and mutual long-term profitability.</p>
+          </div>
+          <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+            <h4 class="font-bold text-citrus-amber mb-1.5">Reliable &amp; Accessible Partnership</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">Predictable, transparent, and technically supported collaboration built on keeping commitments.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory Compliance Notice -->
+      <div class="p-5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-700 mb-8">
+        <strong>Partnership Transparency Notice:</strong> Commercial cooperation structures, regulatory sponsorship, and access to related operational infrastructure are tailored per partner and governed by formal agreements and applicable Turkish legislation.
+      </div>
+
+      <div class="flex flex-wrap gap-4">
+        <button onclick="switchView('contact', 'producer')" class="px-6 py-3.5 bg-citrus hover:bg-citrus-amber text-white font-semibold rounded-lg text-sm">
+          Submit Producer Partnership Inquiry &rarr;
+        </button>
+        <a href="https://calendar.app.google/VxsxmQpFeaDoKFWw6" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 bg-navy hover:bg-navy-light text-white font-semibold rounded-lg text-sm">
+          Schedule an Executive Call
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT VIEW (DUAL GATEWAY HUB) ==================== -->
+  <section id="view-contact" class="hidden py-16 lg:py-24 bg-canvas">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-6">
+        <button onclick="switchView('home')" class="text-xs font-semibold text-medblue hover:underline">&larr; Back to Overview</button>
+      </div>
+      <div class="mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-citrus">Contact &amp; Partnership Desk</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-3">Start a Focused Conversation</h1>
+        <p class="text-sm sm:text-base text-slate-600">Select your stakeholder profile below or reach out directly via executive channels.</p>
+      </div>
+
+      <!-- Direct Channels Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <a href="https://calendar.app.google/VxsxmQpFeaDoKFWw6" target="_blank" rel="noopener noreferrer" class="p-4 bg-white rounded-xl border border-slate-200 text-left hover:border-citrus transition-colors">
+          <div class="text-xs font-bold text-citrus uppercase">Online Meeting</div>
+          <div class="text-sm font-bold text-navy mt-1">Schedule a Meeting &rarr;</div>
+        </a>
+        <a href="https://wa.me/905364045307" target="_blank" rel="noopener noreferrer" class="p-4 bg-white rounded-xl border border-slate-200 text-left hover:border-leaf transition-colors">
+          <div class="text-xs font-bold text-leaf uppercase">WhatsApp Direct</div>
+          <div class="text-sm font-bold text-navy mt-1">WhatsApp</div>
+        </a>
+        <a href="/cdn-cgi/l/email-protection#f69f989099b694939d979a8fd8998491" class="p-4 bg-white rounded-xl border border-slate-200 text-left hover:border-medblue transition-colors">
+          <div class="text-xs font-bold text-medblue uppercase">Official Email</div>
+          <div class="text-sm font-bold text-navy mt-1">Email</div>
+        </a>
+        <a href="https://www.linkedin.com/in/musaengin" target="_blank" rel="noopener noreferrer" class="p-4 bg-white rounded-xl border border-slate-200 text-left hover:border-navy transition-colors">
+          <div class="text-xs font-bold text-navy uppercase">Founder LinkedIn</div>
+          <div class="text-sm font-bold text-navy mt-1">LinkedIn &rarr;</div>
+        </a>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="grid grid-cols-2 border-b border-slate-200">
+          <button id="tab-producer" onclick="setContactTab('producer')" class="py-4 px-4 text-xs sm:text-sm font-bold text-center bg-navy text-white transition-colors">
+            1. Global Technology Producers
+          </button>
+          <button id="tab-ecosystem" onclick="setContactTab('ecosystem')" class="py-4 px-4 text-xs sm:text-sm font-bold text-center bg-slate-50 text-slate-600 hover:text-navy transition-colors">
+            2. Distributors, Growers &amp; Partners
+          </button>
+        </div>
+
+        <!-- Form 1: Global Producers -->
+        <form id="form-producer" onsubmit="handleFormSubmit(event)" class="p-6 sm:p-8 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-navy uppercase mb-1.5">Company Name *</label>
+              <input type="text" required placeholder="e.g. AgroBio Technologies GmbH" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-medblue" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-navy uppercase mb-1.5">Country / Headquarters *</label>
+              <input type="text" required placeholder="e.g. Netherlands / Spain / USA" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-medblue" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-navy uppercase mb-1.5">Contact Person &amp; Role *</label>
+              <input type="text" required placeholder="Full Name &amp; Title" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-medblue" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-navy uppercase mb-1.5">Corporate Email *</label>
+              <input type="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-medblue" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-navy uppercase mb-1.5">Technology Category</label>
+              <select class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-medblue bg-white">
+                <option>Plant Nutrition / Specialty Fertilizers</option>
+                <option>Crop Protection</option>
+                <option>Biological Solutions / Biostimulants</option>
+                <option>Multi-Category Portfolio</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-navy uppercase mb-1.5">Türkiye Registration Status</label>
+              <select class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-medblue bg-white">
+                <option>Not yet registered in Türkiye</option>
+                <option>Dossier ready / Under evaluation</option>
+                <option>Registered / Seeking commercial partner</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-navy uppercase mb-1.5">Technology Overview &amp; Objectives *</label>
+            <textarea rows="4" required placeholder="Briefly describe your product technology, target crops, and partnership goals in Türkiye..." class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-medblue"></textarea>
+          </div>
+          <div class="flex items-start space-x-2.5">
+            <input type="checkbox" required id="consent-1" class="mt-1 rounded text-citrus focus:ring-citrus" />
+            <label for="consent-1" class="text-xs text-slate-600">I consent to BEKALY processing this inquiry solely for evaluating commercial and technical collaboration in accordance with applicable data privacy rules.</label>
+          </div>
+          <button type="submit" class="px-6 py-3 bg-citrus hover:bg-citrus-amber text-white font-semibold rounded-lg text-sm transition-colors">
+            Send Producer Inquiry
+          </button>
+        </form>
+
+        <!-- Form 2: Ecosystem Partners -->
+        <form id="form-ecosystem" onsubmit="handleFormSubmit(event)" class="hidden p-6 sm:p-8 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-navy uppercase mb-1.5">Full Name / Organization *</label>
+              <input type="text" required placeholder="Name or Company" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-medblue" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-navy uppercase mb-1.5">Stakeholder Profile *</label>
+              <select class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-medblue bg-white">
+                <option>Distributor / Wholesaler / Dealer</option>
+                <option>Grower / Agricultural Enterprise</option>
+                <option>Strategic / Financial Partner</option>
+                <option>Local Input Supplier</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-navy uppercase mb-1.5">Region in Türkiye</label>
+              <select class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-medblue bg-white">
+                <option>Aegean Region (İzmir / Manisa / Denizli / Aydın)</option>
+                <option>Western Mediterranean (Antalya / Kumluca / Mersin)</option>
+                <option>Central Anatolia / Marmara / Black Sea / Other</option>
+                <option>Nationwide Coverage</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-navy uppercase mb-1.5">Email or Phone *</label>
+              <input type="text" required placeholder="email@domain.com or +90..." class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-medblue" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-navy uppercase mb-1.5">Message &amp; Key Crops *</label>
+            <textarea rows="4" required placeholder="Share your key crops, region, or collaboration interest..." class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-medblue"></textarea>
+          </div>
+          <div class="flex items-start space-x-2.5">
+            <input type="checkbox" required id="consent-2" class="mt-1 rounded text-citrus focus:ring-citrus" />
+            <label for="consent-2" class="text-xs text-slate-600">I consent to BEKALY processing this inquiry for communication and partnership evaluation.</label>
+          </div>
+          <button type="submit" class="px-6 py-3 bg-navy hover:bg-navy-light text-white font-semibold rounded-lg text-sm transition-colors">
+            Send Inquiry
+          </button>
+        </form>
+
+        <!-- Form Confirmation Banner -->
+        <div id="form-success" class="hidden p-8 text-center bg-leaf/10 border-t border-leaf/20">
+          <div class="w-12 h-12 rounded-full bg-leaf text-white flex items-center justify-center mx-auto mb-3 font-bold text-lg">&#10003;</div>
+          <h4 class="text-lg font-bold text-navy mb-1">Inquiry Received</h4>
+          <p class="text-sm text-slate-700 max-w-lg mx-auto">
+            Thank you for connecting with BEKALY. Our commercial and agronomic team reviews all inquiries directly and responds within 3 business days.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER (REVERSED DARK NAVY LOGO + LEGAL DISCLAIMER) ==================== -->
+  <footer class="bg-navy text-white pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="lg:col-span-5">
+          <!-- Reversed White Wordmark with Official 4-Color Symbol & "Creating Value Together" -->
+          <img
+            src="data:image/png;base64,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"
+            alt="BEKALY - Creating Value Together"
+            class="h-12 w-auto object-contain mb-4"
+          />
+          <p class="text-xs text-slate-300 leading-relaxed max-w-md">
+            Connecting proven global agricultural technologies with Türkiye’s real field needs, regulatory expertise, and commercial channels.
+          </p>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-citrus-amber mb-3">Navigation</h4>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li><a href="#approach" onclick="switchView('home')" class="hover:text-white">Our Approach &amp; Filter</a></li>
+            <li><a href="#focus" onclick="switchView('home')" class="hover:text-white">Focus Areas &amp; Crops</a></li>
+            <li><a href="#founder" onclick="switchView('home')" class="hover:text-white">Founder &amp; Career Milestones</a></li>
+            <li><button onclick="switchView('partner')" class="hover:text-white">Partner With Us</button></li>
+            <li><button onclick="switchView('contact')" class="hover:text-white">Contact Desk</button></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-citrus-amber mb-3">Executive Contact</h4>
+          <ul class="space-y-2 text-xs text-slate-300">
+            <li>Location: İzmir, Türkiye</li>
+            <li><a href="/cdn-cgi/l/email-protection#20494e464f6042454b414c590e4f5247" class="underline hover:text-white">Email</a></li>
+            <li><a href="https://wa.me/905364045307" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">WhatsApp</a></li>
+            <li><a href="https://www.linkedin.com/in/musaengin" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">LinkedIn</a></li>
+            <li class="pt-1"><a href="https://calendar.app.google/VxsxmQpFeaDoKFWw6" target="_blank" rel="noopener noreferrer" class="text-citrus-amber font-semibold hover:underline">Schedule an Online Meeting &rarr;</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Mandatory Legal Disclaimer -->
+      <div class="pt-8 text-xs text-slate-400 leading-relaxed">
+        <p class="mb-3">
+          <strong>Corporate &amp; Regulatory Status Notice:</strong> BEKALY is an agricultural innovation initiative currently in its corporate formation and development phase in Türkiye. Information presented on this website reflects strategic focus areas, founder experience, and partnership frameworks and does not constitute an offer of registered agricultural inputs or guaranteed commercial exclusivity. All commercial collaborations, regulatory registrations, and infrastructure access are subject to formal agreements and applicable Turkish agricultural legislation.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-between items-center text-slate-500 pt-2">
+          <span>&copy; 2026&ndash;2027 BEKALY. All rights reserved.</span>
+          <span>Built on Science. Proven in the Field.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    function switchView(viewName, contactTab) {
+      const views = ['home', 'partner', 'contact'];
+      views.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (viewName === 'contact' && contactTab) {
+        setContactTab(contactTab);
+      }
+    }
+
+    function setContactTab(tab) {
+      const isProd = tab === 'producer';
+      document.getElementById('form-producer').classList.toggle('hidden', !isProd);
+      document.getElementById('form-ecosystem').classList.toggle('hidden', isProd);
+      document.getElementById('form-success').classList.add('hidden');
+
+      const tabProd = document.getElementById('tab-producer');
+      const tabEco = document.getElementById('tab-ecosystem');
+      if (isProd) {
+        tabProd.className = 'py-4 px-4 text-xs sm:text-sm font-bold text-center bg-navy text-white transition-colors';
+        tabEco.className = 'py-4 px-4 text-xs sm:text-sm font-bold text-center bg-slate-50 text-slate-600 hover:text-navy transition-colors';
+      } else {
+        tabEco.className = 'py-4 px-4 text-xs sm:text-sm font-bold text-center bg-navy text-white transition-colors';
+        tabProd.className = 'py-4 px-4 text-xs sm:text-sm font-bold text-center bg-slate-50 text-slate-600 hover:text-navy transition-colors';
+      }
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      document.getElementById('form-producer').classList.add('hidden');
+      document.getElementById('form-ecosystem').classList.add('hidden');
+      document.getElementById('form-success').classList.remove('hidden');
+    }
+
+    const captions = [
+      'Aegean Table Grape Production',
+      'Western Mediterranean Protected Greenhouse Cultivation',
+      'High-Value Turkish Cropping Systems'
+    ];
+    let currentSlide = 0;
+    let slidePlaying = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let slideTimer = null;
+
+    function goToSlide(idx) {
+      currentSlide = idx;
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('#slide-dots button');
+      slides.forEach((s, i) => {
+        s.style.opacity = i === idx ? '1' : '0';
+        s.style.transform = i === idx ? 'scale(1)' : 'scale(1.05)';
+      });
+      dots.forEach((d, i) => {
+        d.className = i === idx
+          ? 'w-8 h-1.5 rounded-full bg-citrus transition-all'
+          : 'w-8 h-1.5 rounded-full bg-white/30 hover:bg-white/60 transition-all';
+      });
+      document.getElementById('slide-caption').textContent = captions[idx];
+    }
+
+    function startSlideShow() {
+      if (!slidePlaying) return;
+      slideTimer = setInterval(() => {
+        goToSlide((currentSlide + 1) % 3);
+      }, 5500);
+    }
+
+    function toggleSlidePlay() {
+      slidePlaying = !slidePlaying;
+      const btn = document.getElementById('slide-pause-btn');
+      if (slidePlaying) {
+        btn.textContent = 'Pause';
+        startSlideShow();
+      } else {
+        btn.textContent = 'Play';
+        clearInterval(slideTimer);
+      }
+    }
+
+    if (slidePlaying) {
+      startSlideShow();
+    } else {
+      document.getElementById('slide-pause-btn').textContent = 'Play';
+    }
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e30f23ac9ad94726acbd373b517fbc81","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
