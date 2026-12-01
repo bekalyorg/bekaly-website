@@ -1,0 +1,88 @@
+/* Share the opening's palette across the editorial sections. */
+main > .section {
+  --section-ink: #032b4a;
+  --section-blue: #00679b;
+  --section-mist: #edf7fc;
+  --section-line: #cfdfeb;
+}
+main > .section h2 {
+  max-width: 21ch;
+  font-size: clamp(2.2rem, 5.2vw, 4.7rem);
+  line-height: 1.01;
+  letter-spacing: -.06em;
+}
+main > .section .eyebrow { color: var(--section-blue); }
+main > .section .intro > p:not(.eyebrow) { font-size: clamp(1rem, 1.6vw, 1.2rem); }
+main > .section .return a { color: var(--section-blue); }
+
+#partnerships .cards { display: grid; grid-template-columns: 1fr; gap: .85rem; }
+#partnerships .card {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(9rem,.55fr) minmax(14rem,1fr) minmax(16rem,1.4fr);
+  align-items: start;
+  gap: .45rem clamp(1rem,3vw,2.5rem);
+  border: 1px solid var(--section-line);
+  border-inline-start: 5px solid var(--card-accent);
+  background: linear-gradient(105deg,color-mix(in srgb,var(--card-accent) 9%,white),white 68%);
+}
+#partnerships .card h3, #partnerships .card p { margin: 0; }
+#partnerships .card .eyebrow { color: var(--section-ink); }
+#partnerships .card a { grid-column: 3; justify-self: start; }
+#partnerships .card:hover, #partnerships .card:focus-within { box-shadow: 0 8px 25px #032b4a12; }
+
+#innovation {
+  background: linear-gradient(100deg,#f2f9fd 35%,#edf7fcce 75%,#edf7fcf0),
+              url('assets/bridge-light.webp') right center / cover no-repeat;
+}
+#innovation .split { align-items: center; }
+#innovation .rows {
+  background: #ffffffea;
+  border: 1px solid var(--section-line);
+  border-radius: 1.35rem;
+  padding-inline: clamp(1rem,3vw,2.2rem);
+}
+#innovation .rows article { padding-block: 1.35rem; }
+#innovation .rows article:first-child { border-top: 0; }
+
+#markets { grid-template-columns: minmax(0,2.1fr) minmax(14rem,1fr); gap: clamp(1rem,3vw,2.75rem); }
+#markets > .intro { grid-column: 1 / -1; }
+#markets .focus-map { grid-column: 1; background: var(--section-mist); }
+#markets > .rows {
+  background: #f6fafc;
+  padding-inline: clamp(1rem,2vw,1.7rem);
+  border-radius: 1.3rem;
+}
+#markets > .rows article:first-child { border-top: 0; }
+
+#about { background: #f0f7fc; }
+#about .founder { border: 1px solid var(--section-line); }
+#about .process {
+  padding: clamp(1rem,3vw,2rem);
+  border-radius: 1.35rem;
+  background: white;
+}
+#about .process li { border-top-color: #8ac5e1; }
+
+#contact {
+  width: min(100% - 3rem,76rem);
+  background: linear-gradient(115deg,#f7fbfe,#e5f3fb);
+  border: 1px solid var(--section-line);
+  border-radius: 1.8rem;
+  margin-block: clamp(2rem,6vw,5rem);
+  padding: clamp(1.4rem,5vw,4.5rem);
+  box-sizing: border-box;
+}
+#contact .contact > a { border-top-color: var(--section-line); }
+
+@media (max-width: 820px) {
+  #partnerships .card { grid-template-columns: 1fr 1.2fr; }
+  #partnerships .card h3 { grid-column: 1; }
+  #partnerships .card p:not(.eyebrow) { grid-column: 2; grid-row: 1 / span 2; }
+  #partnerships .card a { grid-column: 2; }
+}
+@media (max-width: 650px) {
+  #markets, #partnerships .card { grid-template-columns: minmax(0,1fr); }
+  #partnerships .card p:not(.eyebrow), #partnerships .card a { grid-column: 1; grid-row: auto; }
+  #contact { width: calc(100% - 2rem); border-radius: 1.25rem; }
+}
