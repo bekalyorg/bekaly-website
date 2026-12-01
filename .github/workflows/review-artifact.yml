@@ -1,0 +1,28 @@
+name: Build private review artifact (no deployment)
+on:
+  push:
+    branches: [development/content-v1-2-review]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.ref == 'refs/heads/development/content-v1-2-review'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package actual site source
+        run: |
+          test -s site/index.html
+          test -s site/tr/index.html
+          test -s site/assets/bridge-light.webp
+          test -s site/review.js
+          mkdir -p review
+          cp -R site review/site
+          printf '%s\n' 'Local preview only. Run python3 -m http.server 8080 --directory site, then open http://localhost:8080/ or /tr/. No production deployment.' > review/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bekaly-review-site
+          path: review/
+          retention-days: 3
