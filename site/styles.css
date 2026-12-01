@@ -118,20 +118,20 @@
 }
 
 :root {
-  --midnight: #041525;
-  --ice: #c2f3ff;
+  --opening-paper: #f2f8fc;
+  --opening-accent: #00679b;
   --line: #d5e4ed;
 }
 .header {
   position: absolute;
   inset: 0 0 auto;
   z-index: 2;
-  border-bottom: 1px solid #ffffff25;
-  background: #041525c9;
-  color: white;
+  border-bottom: 1px solid var(--line);
+  background: #ffffffeb;
+  color: var(--navy);
 }
-.header a { color: white; }
-.header a:focus-visible { outline-color: var(--ice); }
+.header a { color: var(--navy); }
+.header a:focus-visible { outline-color: var(--opening-accent); }
 .header .nav > a {
   background: white;
   padding: .45rem .72rem;
@@ -139,7 +139,7 @@
   flex: 0 0 auto;
 }
 .header .brand { width: 132px; }
-.header .nav-contact, .header .language { border-color: #ffffff65; }
+.header .nav-contact, .header .language { border-color: #b8d1df; }
 .opening {
   position: relative;
   isolation: isolate;
@@ -147,8 +147,8 @@
   min-height: 100svh;
   padding-block-start: 5.5rem;
   overflow: hidden;
-  background: var(--midnight);
-  color: white;
+  background: var(--opening-paper);
+  color: var(--navy);
 }
 .opening-art, .opening-glow, .opening-streams, .opening-veil {
   position: absolute;
@@ -157,16 +157,16 @@
 }
 .opening-art {
   z-index: -4;
-  background: var(--midnight) url('/assets/bridge.webp') center / cover no-repeat;
+  background: var(--opening-paper) url('/assets/bridge-light.webp') center / cover no-repeat;
 }
 .opening-glow {
   z-index: -3;
   background: radial-gradient(ellipse at 72% 48%, #6fd5ff30, transparent 45%);
-  mix-blend-mode: screen;
+  mix-blend-mode: multiply;
 }
-.opening[data-active="0"] .opening-glow { background: radial-gradient(ellipse at 67% 62%, #78d42b75, transparent 55%); }
-.opening[data-active="1"] .opening-glow { background: radial-gradient(ellipse at 78% 35%, #20caff80, transparent 50%); }
-.opening[data-active="2"] .opening-glow { background: radial-gradient(ellipse at 85% 67%, #ffa12c72, transparent 48%); }
+.opening[data-active="0"] .opening-glow { background: radial-gradient(ellipse at 67% 62%, #78d42b40, transparent 55%); }
+.opening[data-active="1"] .opening-glow { background: radial-gradient(ellipse at 78% 35%, #20caff45, transparent 50%); }
+.opening[data-active="2"] .opening-glow { background: radial-gradient(ellipse at 85% 67%, #ffa12c45, transparent 48%); }
 .opening-streams { z-index: -2; overflow: hidden; }
 .opening-streams i {
   position: absolute;
@@ -185,7 +185,7 @@
 .opening-streams i:nth-child(3) { --stream: #ffc449; --angle: 24deg; --delay: .22s; }
 .opening-veil {
   z-index: -1;
-  background: linear-gradient(90deg,#041525f5 0%,#041525e8 23%,#041525a8 47%,#04152509 75%), linear-gradient(0deg,#041525 0%,transparent 32%);
+  background: linear-gradient(90deg,#fff 0%,#fffffff2 26%,#ffffffbd 46%,#ffffff00 71%), linear-gradient(0deg,#f2f8fc 0%,transparent 26%);
 }
 .opening-inner { display: grid; grid-template-rows: 1fr auto; }
 .opening-copy {
@@ -199,11 +199,11 @@
   line-height: .99;
   letter-spacing: -.063em;
 }
-.opening h1 span { display: block; color: var(--ice); }
+.opening h1 span { display: block; color: var(--opening-accent); }
 .opening-lead {
   max-width: 45ch;
   min-height: 3.2em;
-  color: #e6f0f7;
+  color: var(--text);
   font-size: clamp(1rem, 1.65vw, 1.2rem);
   margin: 1.15rem 0 1.25rem;
 }
@@ -212,19 +212,19 @@
   align-items: end;
   justify-content: space-between;
   gap: 1rem;
-  border-top: 1px solid #ffffff30;
+  border-top: 1px solid var(--line);
   padding-block: .9rem 1.25rem;
 }
-.opening-tagline { color: var(--ice); font-weight: 700; letter-spacing: .05em; margin: 0 0 .6rem; }
+.opening-tagline { color: var(--opening-accent); font-weight: 700; letter-spacing: .05em; margin: 0 0 .6rem; }
 .opening-roles, .opening-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
 .opening-replay, .hero-role {
   font: inherit;
   font-size: .9rem;
-  color: white;
-  border: 1px solid #ffffff70;
+  color: var(--navy);
+  border: 1px solid #b8d1df;
   border-radius: 99px;
   padding: .55rem .85rem;
-  background: #041525b0;
+  background: #ffffffeb;
   cursor: pointer;
 }
 .opening-replay { display: none; }
@@ -240,9 +240,9 @@
 .hero-role.growers { --tone: #8ce045; }
 .hero-role.technology { --tone: #35caff; }
 .hero-role.channels { --tone: #ffac3c; }
-.hero-role[aria-pressed="true"], .hero-role:hover { border-color: var(--tone); background: #0d344c; }
-.opening-actions .return { color: white; margin: 0; padding-inline: .4rem; }
-.opening button:focus-visible, .opening a:focus-visible { outline: 3px solid var(--ice); outline-offset: 4px; }
+.hero-role[aria-pressed="true"], .hero-role:hover { border-color: var(--tone); background: #e6f2f9; }
+.opening-actions .return { color: var(--navy); margin: 0; padding-inline: .4rem; }
+.opening button:focus-visible, .opening a:focus-visible { outline: 3px solid var(--opening-accent); outline-offset: 4px; }
 
 .card.technology { --card-accent: var(--blue); border-top-color: var(--blue); }
 .card.channels { --card-accent: var(--orange); border-top-color: var(--orange); }
@@ -254,7 +254,7 @@
   .playing .opening-streams i { animation: stream-in 1.35s var(--delay) cubic-bezier(.2,.6,.26,1) both; }
   .playing .opening-tagline { animation: tagline-in .6s 1s both; }
   @keyframes opening-arrive {
-    from { transform: scale(1.12); filter: brightness(.7); }
+    from { transform: scale(1.12); filter: brightness(.95); }
     to { transform: scale(1); filter: brightness(1); }
   }
   @keyframes stream-in {
@@ -269,11 +269,11 @@
   }
 }
 @media(max-width: 700px) {
-  .header { position: relative; background: var(--midnight); }
+  .header { position: relative; background: var(--opening-paper); }
   .header .nav { flex-direction: column; align-items: flex-start; }
   .opening { min-height: calc(100svh - 7rem); padding-block-start: 0; }
   .opening-art { background-position: 66% center; }
-  .opening-veil { background: linear-gradient(90deg,#041525e8,#04152572),linear-gradient(0deg,#041525,transparent 70%); }
+  .opening-veil { background: linear-gradient(90deg,#ffffffef,#ffffff82),linear-gradient(0deg,#f2f8fc,transparent 70%); }
   .opening h1 { font-size: clamp(2.6rem, 10vw, 4.25rem); }
   .opening-controls { align-items: start; flex-direction: column; }
 }
