@@ -86,3 +86,29 @@ main > .section .return a { color: var(--section-blue); }
   #partnerships .card p:not(.eyebrow), #partnerships .card a { grid-column: 1; grid-row: auto; }
   #contact { width: calc(100% - 2rem); border-radius: 1.25rem; }
 }
+
+.bekaly-part {
+  padding: clamp(2rem, 5vw, 4.5rem) max(1.5rem, calc((100% - 76rem) / 2));
+  border-top: 1px solid #d8e8f0;
+}
+.bekaly-part:nth-of-type(odd) { background: #f4f9fc; }
+.bekaly-part h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  font-weight: 850;
+}
+.bekaly-part p { margin: .75rem 0 0; max-width: 63ch; }
+.bekaly-focus {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin: 1rem 0 0;
+}
+.bekaly-focus > div { border-top: 2px solid #8ac5e1; padding-top: .65rem; }
+.bekaly-focus dt { font-weight: 800; }
+.bekaly-focus dd { margin: .35rem 0 0; color: #284d66; }
+@media (max-width: 650px) {
+  .bekaly-focus { grid-template-columns: 1fr; }
+}
