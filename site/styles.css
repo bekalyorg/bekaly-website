@@ -30,3 +30,89 @@
 .contact > a {
   font-weight: 700;
 }
+
+.focus-map {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--paper);
+}
+.focus-map + .return { margin-top: 0; }
+.map-label { font-weight: 750; margin: 1.25rem 0 .5rem; }
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  border-radius: .8rem;
+  background: #e9f3f9;
+}
+.map-land { fill: #e0e6e8; stroke: #fff; stroke-width: .8; }
+.map-land.turkey { fill: #efa8a8; }
+.map-land.north-africa, .map-land.middle-east, .map-land.central-asia { fill: #ccd9d4; }
+.map-regional .map-land:not(.base) { cursor: pointer; }
+.map-regional .map-land.turkey:hover,
+.map-regional[data-preview="turkey"] .turkey { fill: #e79091; }
+.map-regional .north-africa:hover,
+.map-regional[data-selected="north-africa"] .north-africa,
+.map-regional[data-preview="north-africa"] .north-africa { fill: #dcb278; }
+.map-regional .middle-east:hover,
+.map-regional[data-selected="middle-east"] .middle-east,
+.map-regional[data-preview="middle-east"] .middle-east { fill: #87b8cc; }
+.map-regional .central-asia:hover,
+.map-regional[data-selected="central-asia"] .central-asia,
+.map-regional[data-preview="central-asia"] .central-asia { fill: #99bd9f; }
+.map-dot { fill: #b34054; stroke: #fff; stroke-width: 1; }
+.map-dot.primary { fill: #89243e; stroke-width: 1.4; }
+.map-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.map-controls button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: white;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  padding: .45rem .8rem;
+}
+.map-controls button[aria-pressed="true"] { background: var(--navy); color: white; }
+.map-controls button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.map-status { min-height: 2.5em; }
+.map-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0; list-style: none; }
+.map-legend li::before {
+  content: "";
+  display: inline-block;
+  width: .7em;
+  height: .7em;
+  border-radius: 50%;
+  margin-inline-end: .5em;
+  background: #89243e;
+}
+.map-legend li + li::before { background: #dc8b99; }
+.crop-focus h4 { margin: 0 0 .5rem; }
+.crop-focus details { border-top: 1px solid var(--line); padding: .6rem 0; }
+.crop-focus summary { font-weight: 700; cursor: pointer; }
+.crop-focus details p { margin: .5rem 0 0; }
+.focus-map figcaption { color: var(--text); font-size: .875rem; margin-top: .75rem; }
+.card { --card-accent: var(--blue); }
+.card.green { --card-accent: var(--green); }
+.card.orange { --card-accent: var(--orange); }
+.card:hover, .card:focus-within {
+  border-color: var(--card-accent);
+  box-shadow: inset 0 3px var(--card-accent), 0 12px 28px #032b4a13;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .card { transition: border-color .2s, box-shadow .2s, transform .2s; }
+  .card:hover, .card:focus-within { transform: translateY(-4px); }
+  .map-land { transition: fill .18s; }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  .hero-art { animation: hero-arrive .65s ease-out both; }
+  @keyframes hero-arrive {
+    from { opacity: .4; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
