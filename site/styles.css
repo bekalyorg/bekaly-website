@@ -9,3 +9,24 @@
     @keyframes drift{to{transform:translateY(4%) scale(1.1)}}
   }
 }
+
+.language {
+  padding-inline-start: .85rem;
+  border-inline-start: 1px solid var(--line);
+}
+
+.return {
+  grid-column: 1 / -1;
+  margin: 1.5rem 0 0;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.hero-copy .return {
+  margin: 1rem 0 0;
+  font-size: .9rem;
+}
+
+.contact > a {
+  font-weight: 700;
+}
