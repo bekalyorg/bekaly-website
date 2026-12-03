@@ -97,3 +97,6 @@ footer{font-size:14px;padding-block:36px}.contact .btn{font-size:18px}
 
 /* Contrast for the approved white crop icon. */
 .focus-item:nth-child(2) .approved-visual{background:var(--forest)}
+
+footer .textlink{color:white}
+.expertise{background-image:none}.expertise:before{content:'';position:absolute;inset:0;pointer-events:none;background:url('/assets/flow-wide-dark.svg') right -20vw top -18vw/70vw auto no-repeat;opacity:.32}

@@ -22,6 +22,10 @@ jobs:
           python -m playwright install --with-deps chromium firefox webkit
       - name: Test actual local HTTP site
         run: python tests/creative_review.py
+      - name: Install axe accessibility scanner
+        run: npm install --no-save --ignore-scripts axe-core@4.10.3
+      - name: Accessibility, security, SEO and local performance
+        run: python tests/quality_gate.py
       - name: Package review evidence
         if: always()
         uses: actions/upload-artifact@v4
