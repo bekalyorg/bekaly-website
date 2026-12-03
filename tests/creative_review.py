@@ -40,7 +40,7 @@ with sync_playwright() as pw:
                 try:
                     response=page.goto(base+path,wait_until='networkidle')
                     check(prefix+'HTTP',response.status==200)
-                    page.evaluate('document.fonts.ready')
+                    page.evaluate('async()=>{await document.fonts.ready}')
                     check(prefix+'Inter fonts loaded',page.evaluate("Array.from(document.fonts).every(f=>f.status==='loaded')"))
                     check(prefix+'seven sections',page.locator('main>section').count()==7)
                     check(prefix+'single H1',page.locator('h1').count()==1)
@@ -49,6 +49,8 @@ with sync_playwright() as pw:
                     check(prefix+'no horizontal overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
                     after=values(page)
                     check(prefix+'content preserved',len(before)==len(after) and all(a[0]==b[0] and (a[1]==b[1] or a[0]=='contact.email') for a,b in zip(before,after)))
+                    page.locator('img[loading=lazy]').evaluate_all("imgs=>imgs.forEach(i=>i.loading='eager')")
+                    page.wait_for_function("Array.from(document.images).every(i=>i.complete)")
                     check(prefix+'all images load',page.locator('img').evaluate_all("(imgs)=>imgs.every(i=>i.complete&&i.naturalWidth>0)"))
                     check(prefix+'noindex',page.locator('meta[name=robots]').get_attribute('content')=='noindex,nofollow')
                     check(prefix+'all anchors resolve',page.locator('a[href^="#"]').evaluate_all("(links)=>links.every(a=>a.hash&&document.getElementById(decodeURIComponent(a.hash.slice(1))))"))
