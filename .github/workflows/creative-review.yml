@@ -1,0 +1,33 @@
+name: BEKALY Creative Review QA
+on:
+  push:
+    branches: [development/fresh-start-creative]
+permissions:
+  contents: read
+jobs:
+  qa:
+    if: github.ref == 'refs/heads/development/fresh-start-creative'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test environment
+        run: |
+          pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium firefox webkit
+      - name: Test actual local HTTP site
+        run: python tests/creative_review.py
+      - name: Package review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bekaly-creative-review
+          path: |
+            qa-output/
+            site/
+          retention-days: 7
