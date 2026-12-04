@@ -180,3 +180,133 @@ footer .textlink{color:white}
  .partner-secondary{grid-template-columns:1fr}
  .partner-main .partner-copy,.partner-secondary .partner-copy{padding:24px}
 }
+
+
+/* MOS-P002 — Creative Revision 02: complete editorial design system.
+   Existing repository imagery is illustrative; no facilities or clients are asserted.
+   Preserve content, original mark, hero artwork, accessibility and preview noindex. */
+:root{--g:clamp(20px,5.2vw,80px);--nav-height:94px;--paper:#f7f9f7;--line:#d9e3df;--soft:#eaf1ed}
+.wrap{max-width:1440px}
+.section{padding-block:clamp(64px,6.8vw,108px)}
+.intro-grid{gap:clamp(24px,5vw,76px);margin-bottom:clamp(28px,4vw,52px);align-items:start}
+.intro-grid h2{font-size:clamp(38px,4.15vw,62px);line-height:1.08;letter-spacing:-.047em}
+.intro-grid>.lead{align-self:center}
+.kicker{font-size:13px;letter-spacing:.13em;margin-bottom:18px}
+.hero h1{font-size:clamp(60px,5.5vw,86px);line-height:1.075;letter-spacing:-.047em}
+.hero .opening-veil{background:linear-gradient(90deg,#fff 0%,#fffffff7 29%,#ffffffd4 45%,#ffffff35 67%,transparent 83%)}
+.focus-grid .focus-item:nth-child(2) .approved-visual{
+ background:linear-gradient(0deg,#123c2a88,#123c2a09),url('/assets/table-grapes.webp') center 43%/cover no-repeat
+}
+.focus-grid .focus-item:nth-child(2) .approved-visual:before,.focus-grid .focus-item:nth-child(2) .approved-visual:after{display:none}
+.focus-grid .focus-item:nth-child(2) .approved-visual img{display:none}
+.focus-grid .focus-item .body{border-top:3px solid var(--action)}
+.focus-grid .focus-item:nth-child(2) .body{border-top-color:var(--green)}
+.focus-grid .focus-item:nth-child(3) .body{border-top-color:var(--orange)}
+.focus-grid .focus-item .approved-visual,.focus-grid .focus-item .product-graphic{height:clamp(180px,18vw,240px)}
+/* Expertise: two-column editorial rows, rather than a long list of six blocks. */
+.expertise{background:var(--navy)}
+.expertise:before{opacity:.15;background-position:right -24vw top -22vw}
+.expertise-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;margin-top:24px}
+.expert,.expert:last-child{display:grid;grid-template-columns:70px minmax(0,1fr);grid-template-rows:auto auto;gap:8px 20px;align-items:start;border:0;border-top:1px solid #ffffff45;padding:28px 0}
+.expert .index{grid-row:1/span 2;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.expert img{width:36px;height:36px}
+.expert h3{grid-column:2;font-size:clamp(23px,2.05vw,31px);line-height:1.16;margin:0;min-height:0}
+.expert p{grid-column:2;font-size:16px;line-height:1.6;max-width:56ch;margin:2px 0 0;color:#e4edf2}
+.expertise .actions{border-top:1px solid #ffffff45;padding-top:24px;margin-top:8px}
+/* Approach: clear two-entry path and numbered stages. */
+#approach{background:white}
+.entry{max-width:none;gap:16px;margin-top:12px}
+.entry a{background:var(--soft);border:0;border-bottom:3px solid var(--action);border-radius:6px 6px 0 0;padding:18px 22px}
+.entry a:nth-child(2){border-bottom-color:var(--forest)}
+.converge{height:44px}
+.steps{gap:0;border-top:2px solid var(--forest)}
+.step{padding:34px 18px 18px;border-right:1px solid var(--line)}
+.step:before{width:12px;height:12px;top:-7px;left:18px;border:2px solid white;box-shadow:0 0 0 1px var(--forest)}
+.step .index{display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--forest);background:var(--soft);width:36px;height:36px;border-radius:50%;margin-bottom:16px}
+.step h3{font-size:clamp(21px,1.8vw,27px);line-height:1.18;margin-bottom:12px}
+.step p{font-size:15px;line-height:1.6;margin-bottom:0}
+.note{background:var(--paper);padding:16px 20px;margin-top:24px}
+/* Supplier feature: graphic of complementary expertise using existing brand art. */
+.partner-main .approved-visual{background:linear-gradient(90deg,#061e3514,#061e3500),url('/assets/bridge.webp') 63% center/cover no-repeat;min-height:0}
+.partner-main .approved-visual:before,.partner-main .approved-visual:after,.partner-main .approved-visual img{display:none}
+.partner-main .partner-copy{padding:clamp(30px,4vw,60px)}
+.partner-secondary .approved-visual{height:112px}
+.partner-secondary .partner-copy{padding:clamp(24px,3vw,40px)}
+.partner-secondary .partner-copy .label{font-size:12px;letter-spacing:.13em}
+.partner-secondary .partner-copy .detail{margin-top:18px}
+.partner-secondary .partner-copy .actions{margin-top:20px}
+/* About: brand story with original mark, no invented founder portrait or assets. */
+#about{background:white}
+.about-head{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.about-head h2{font-size:clamp(38px,4.1vw,62px);line-height:1.08}
+.about-head:after{min-height:220px;border:1px solid var(--line);border-radius:10px;background:var(--paper) url('/assets/03_BEKALY_Symbol_A_Color_V0.2.svg') center/38% auto no-repeat}
+.statline{border:0;background:var(--soft);border-radius:8px;padding:8px 28px;gap:0;margin-top:34px}
+.statline div{font-size:clamp(24px,2.8vw,41px);padding:24px 18px 24px 0;line-height:1.2}
+.statline div+div{border-left:1px solid #c2d4c9;padding-left:28px}
+.name-scene{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:clamp(24px,3vw,40px);margin-top:26px}
+.name-geo{font-size:clamp(17px,1.8vw,23px);overflow-wrap:anywhere}
+.name-grid article{padding-top:16px}
+.founder{margin-top:44px;padding:36px 0;gap:clamp(24px,4vw,64px)}
+.founder h3{font-size:clamp(28px,2.8vw,40px)}
+.founder .lead{font-size:clamp(17px,1.4vw,20px)}
+.founder .role{margin-bottom:0}
+.organisation{margin-top:42px}
+.org-grid{gap:16px;border:0}
+.org-grid article,.org-grid article+article{padding:24px;border:1px solid var(--line);border-top:3px solid var(--slate);border-radius:7px;background:var(--paper);min-width:0}
+.org-grid article:first-child{border-top-color:var(--forest);background:var(--soft)}
+.org-grid .status{font-size:12px;font-weight:600;letter-spacing:.04em;margin-bottom:14px}
+.org-grid h4{font-size:21px;margin-bottom:12px;line-height:1.2}
+.org-grid p{font-size:15px;margin-bottom:0}
+/* Contact: focused invitation, restrained brand art and clearer email. */
+.contact{padding-block:clamp(64px,8vw,120px);background:var(--forest)}
+.contact .flow{opacity:.24;width:min(64%,920px);bottom:-20%;right:-8%}
+.contact h2{max-width:18ch;font-size:clamp(40px,4.6vw,66px);line-height:1.08}
+.contact .lead{max-width:52ch}
+.contact .actions{margin-top:24px}
+.contact .btn{font-size:17px;background:white;color:var(--forest)}
+.contact .btn:hover{background:var(--light);color:var(--navy)}
+.contact .textlink{color:white;overflow-wrap:anywhere}
+footer{padding-block:28px;gap:14px}
+footer strong{font-size:16px}
+@media(max-width:950px){
+ .intro-grid{gap:14px}
+ .hero h1{font-size:clamp(40px,7vw,64px);line-height:1.08}
+ .hero .opening-veil{background:linear-gradient(0deg,#fff 0%,#fff 49%,#ffffff15 77%,transparent 100%)}
+ .focus-grid .focus-item .approved-visual,.focus-grid .focus-item .product-graphic{height:200px}
+ .expertise-grid{grid-template-columns:1fr;gap:0}
+ .expert,.expert:last-child{grid-template-columns:60px minmax(0,1fr);padding:24px 0;gap:8px 18px}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .step{border-top:1px solid var(--line);padding:24px 18px}
+ .step:before{display:none}
+ .partner-main .approved-visual{height:clamp(180px,35vw,280px)}
+ .about-head{grid-template-columns:1fr;gap:20px}
+ .about-head:after{min-height:152px;background-size:auto 70%}
+ .org-grid{grid-template-columns:1fr}
+ .org-grid article,.org-grid article+article{padding:20px}
+}
+@media(max-width:600px){
+ .section{padding-block:60px}
+ .intro-grid h2,.about-head h2{font-size:clamp(34px,8.5vw,42px)}
+ .hero h1{font-size:clamp(38px,10.5vw,48px)}
+ .hero .opening-veil{background:linear-gradient(0deg,#fff 0%,#fff 55%,#ffffff06 82%,transparent 100%)}
+ .focus-grid .focus-item .approved-visual,.focus-grid .focus-item .product-graphic{height:174px}
+ .expert,.expert:last-child{grid-template-columns:48px minmax(0,1fr);gap:6px 14px}
+ .expert img{width:30px;height:30px}
+ .expert h3{font-size:24px}.expert p{font-size:16px}
+ .entry{gap:8px}.entry a{padding:14px;font-size:14px}
+ .steps{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--forest);padding-left:16px}
+ .step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px 12px;padding:20px 0;border-right:0}
+ .step .index{margin:0;width:32px;height:32px}
+ .step h3{font-size:23px;margin:3px 0 0}
+ .step p{grid-column:2;font-size:15px}
+ .partner-main .approved-visual{height:180px}
+ .partner-main .partner-copy,.partner-secondary .partner-copy{padding:24px}
+ .statline{grid-template-columns:1fr;padding:0 20px}
+ .statline div,.statline div+div{border:0;padding:20px 0;font-size:25px}
+ .statline div+div{border-top:1px solid #c2d4c9}
+ .name-scene{padding:20px}
+ .founder{margin-top:28px;padding:26px 0}
+ .contact h2{font-size:clamp(38px,10vw,48px)}
+ .contact .flow{opacity:.15}
+ footer{font-size:13px}
+}
