@@ -41,11 +41,11 @@ jobs:
       - name: Verify public production site
         run: |
           python3 - <<'PY'
-          import urllib.request, urllib.error, time, hashlib, pathlib
+          import urllib.request, urllib.error, time, hashlib, pathlib, difflib
           root = 'https://www.bekaly.org'
           files = {'/':'index.html','/tr/':'tr/index.html','/robots.txt':'robots.txt','/sitemap.xml':'sitemap.xml','/assets/creative.css':'assets/creative.css','/assets/site.js':'assets/site.js'}
           def get(path):
-              req = urllib.request.Request(root+path,headers={'User-Agent':'BEKALY release verification','Cache-Control':'no-cache'})
+              req = urllib.request.Request(root+path,headers={'User-Agent':'BEKALY release verification','Cache-Control':'no-cache','Accept-Encoding':'identity'})
               return urllib.request.urlopen(req,timeout=15)
           for attempt in range(12):
               try:
@@ -57,12 +57,17 @@ jobs:
                           if file.endswith('.html'):
                               # The edge may remove opt-out comments; compare all other bytes unchanged.
                               normalize=lambda b:b.replace(b'<!--email_off-->',b'').replace(b'<!--/email_off-->',b'')
-                              assert normalize(actual)==normalize(expected), (url,'HTML content mismatch')
+                              a,b=normalize(expected),normalize(actual)
+                              if a!=b:
+                                  first=next((i for i,(x,y) in enumerate(zip(a,b)) if x!=y),min(len(a),len(b)))
+                                  print('HTML DIAGNOSTIC',url,'expected bytes',len(a),'actual bytes',len(b),'first difference',first,'expected',repr(a[max(0,first-30):first+120]),'actual',repr(b[max(0,first-30):first+120]),flush=True)
+                              assert a==b, (url,'HTML content mismatch')
                               assert actual.count(b'href="mailto:info@bekaly.org')==5, (url,'contact links changed')
                               assert b'/cdn-cgi/l/email-protection' not in actual, (url,'edge email rewrite remains')
                           else:
                               assert actual==expected, (url,'SHA256 mismatch')
                           if file.endswith('.html'):
+                              assert 'no-transform' in response.headers.get('Cache-Control','').lower(), (url,'no-transform missing')
                               assert response.headers.get('X-Content-Type-Options')=='nosniff'
                               assert "script-src 'self'" in response.headers.get('Content-Security-Policy','')
                               assert b'content="index,follow" name="robots"' in actual
