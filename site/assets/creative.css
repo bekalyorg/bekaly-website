@@ -420,3 +420,11 @@ footer strong{font-size:16px}
  .r3-purpose article,.org-grid article,.org-grid article+article,.org-grid article:first-child{padding:18px}
 }
 .no-js .r3-bridge button,.no-js .map-select,.no-js #map-reset,.no-js .tech-choice{display:none}
+
+/* Revision 03.1 — parity and connected value illustration */
+#about .org-grid article,#about .org-grid article:first-child,#about .org-grid article+article{border-top:3px solid #18563d;background:#f3f7f4;box-shadow:none}
+.r3-tech-question{font-size:14px;line-height:1.5;color:#39564b;display:block}
+.r3-ecosystem{margin:18px 0 24px;border:1px solid #d1dedb;border-radius:10px;padding:clamp(16px,3vw,30px);background:#f5f8f5}
+.r3-ecosystem figcaption{display:flex;flex-direction:column;gap:4px;color:#123449}.r3-ecosystem figcaption span{font-size:14px;color:#43605e}
+.r3-ecosystem svg{display:block;width:100%;height:auto;max-width:850px;margin:16px auto 0}
+@media(max-width:600px){.r3-tech-question{font-size:13px}.r3-ecosystem{padding:14px}.r3-ecosystem svg text{font-size:16px}}
