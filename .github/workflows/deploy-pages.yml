@@ -27,8 +27,8 @@ jobs:
           grep -Fq 'content="index,follow" name="robots"' site/tr/index.html
           grep -Fxq 'Allow: /' site/robots.txt
           grep -Fxq 'Sitemap: https://www.bekaly.org/sitemap.xml' site/robots.txt
-          ! grep -qi 'beykonak\|kumluca' site/index.html site/tr/index.html
-          ! grep -Fq 'table-grapes.webp' site/index.html site/tr/index.html site/assets/site.css site/assets/creative.css
+          if grep -Eqi 'beykonak|kumluca' site/index.html site/tr/index.html; then exit 1; fi
+          if grep -Fq 'table-grapes.webp' site/index.html site/tr/index.html site/assets/site.css site/assets/creative.css; then exit 1; fi
           rm -f site/assets/table-grapes.webp
           test ! -e site/assets/table-grapes.webp
       - name: Deploy to Cloudflare Pages
