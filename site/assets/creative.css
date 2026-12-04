@@ -195,7 +195,7 @@ footer .textlink{color:white}
 .hero h1{font-size:clamp(60px,5.5vw,86px);line-height:1.075;letter-spacing:-.047em}
 .hero .opening-veil{background:linear-gradient(90deg,#fff 0%,#fffffff7 29%,#ffffffd4 45%,#ffffff35 67%,transparent 83%)}
 .focus-grid .focus-item:nth-child(2) .approved-visual{
- background:linear-gradient(0deg,#123c2a88,#123c2a09),url('/assets/table-grapes.webp') center 43%/cover no-repeat
+ background:#e5efdf
 }
 .focus-grid .focus-item:nth-child(2) .approved-visual:before,.focus-grid .focus-item:nth-child(2) .approved-visual:after{display:none}
 .focus-grid .focus-item:nth-child(2) .approved-visual img{display:none}
@@ -428,3 +428,11 @@ footer strong{font-size:16px}
 .r3-ecosystem figcaption{display:flex;flex-direction:column;gap:4px;color:#123449}.r3-ecosystem figcaption span{font-size:14px;color:#43605e}
 .r3-ecosystem svg{display:block;width:100%;height:auto;max-width:850px;margin:16px auto 0}
 @media(max-width:600px){.r3-tech-question{font-size:13px}.r3-ecosystem{padding:14px}.r3-ecosystem svg text{font-size:16px}}
+
+/* Release preflight: explicit text contrast on controls and map labels. */
+.controls button,.controls a:not([aria-current=page]){color:#061e35;background-color:#fff}
+.r3-map-region{fill:#354f48;paint-order:stroke;stroke:#edf5f5;stroke-width:2px;stroke-linejoin:round}
+.hero .hero-copy{color:#061e35}
+.hero .hero-copy h1,.hero .hero-copy .lead{color:#061e35}
+.hero .r3-bridge,.hero .hero-copy .lead,.hero .hero-copy h1,.hero .hero-copy a.textlink{background-color:rgba(255,255,255,.94)}
+.hero .hero-copy a.textlink{color:#18563d}
