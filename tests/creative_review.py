@@ -44,6 +44,8 @@ with sync_playwright() as pw:
                     check(prefix+'Inter fonts loaded',page.evaluate("Array.from(document.fonts).every(f=>f.status==='loaded')"))
                     check(prefix+'six integrated sections',page.locator('main>section').count()==6)
                     check(prefix+'single H1',page.locator('h1').count()==1)
+                    check(prefix+'controls named group',page.locator('.controls[role=group][aria-label]').count()==1)
+                    check(prefix+'unverified grape photo not requested',page.evaluate("!performance.getEntriesByType('resource').some(r=>r.name.endsWith('/table-grapes.webp'))"))
                     check(prefix+'six expertise',page.locator('.expert').count()==6)
                     check(prefix+'five steps',page.locator('.step').count()==5)
                     check(prefix+'no horizontal overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
