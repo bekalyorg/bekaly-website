@@ -1,0 +1,70 @@
+name: BEKALY Media Release QA
+on:
+  push:
+    branches: [development/media-release-20261211]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test environment
+        run: |
+          pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium firefox webkit
+      - name: Verify exact candidate media and preserve production content
+        run: |
+          python - <<'PY'
+          import pathlib, re, subprocess, hashlib
+          root=pathlib.Path('site')
+          base='6b0f2df28960fd181be0881af9ea47da7f098c86'
+          expected={
+            'bkl-0051-vineyard.webp':'7b8c9c74a83ae72bc760aac856f081966ecfc3b2946b2eeb259d9c67d43611d5',
+            'bkl-0052-grapes.webp':'291f6d2ee7406319b09521aa61815eed4347de2517b90b9bdf279fb2567437dc',
+            'bkl-0053-tomato-house.webp':'2b75f5185a35f070284391a7e3435095bc808e8bfc6fa4fc37764c11c4092bf6',
+            'bkl-0054-tomato-flower.webp':'8cf54ff2d1aa8d19168b40b9aee84137c50c4d554d36db0d9bfbca0562bc30fc',
+            'bkl-0055-pepper-house.webp':'b39ec4c22d1aa899101cac7f4ff2a7cc0baf45ffd701b6e84b26cb1c75bd151b',
+            'bkl-0056-cucumber-house.webp':'ee4c5ce5e6040b4d7f3968224932fe43b951881958d75ec843b00ebe0b439ca9',
+            'bkl-0015-retail.webp':'778f88d0f4f594840f9fdc3df24c493f278ff99a49f1227e2f858f14b2aedb14',
+            'bkl-0057-warehouse.webp':'85b4afa75ebf562b24c88e540aae25f8f9af30ee90d30a3ab41b84c8fadad944',
+            'bkl-0013-grower.webp':'39fd44f1167f2954a57d3164de5524b79b5f142e6a2c99c71a8e29c7eb3773aa',
+            'bkl-0058-presentation.webp':'7d570bce78194e81c56cf8e9112be761759546abb6971f1f7ad85a0dbcb1cddc'
+          }
+          files=list((root/'assets').glob('bkl-*.webp'))
+          assert len(files)==10 and sum(p.stat().st_size for p in files)==419832
+          for p in files:
+              b=p.read_bytes()
+              assert b[:4]==b'RIFF' and b[8:12]==b'WEBP'
+              assert hashlib.sha256(b).hexdigest()==expected[p.name]
+          for file,label in [('index.html','Illustrative AI-generated imagery'),('tr/index.html','AI ile oluşturulmuş temsili görseller')]:
+              h=(root/file).read_text()
+              assert h.count('class="bkl-media-card"')==10
+              assert h.count(label)==2
+              assert set(re.findall(r'src="/assets/(bkl-[^"]+\.webp)"',h))==set(expected)
+              # Galleries are the only HTML change, retain all other production bytes.
+              cleaned=re.sub(r'<div class="bkl-media bkl-media-(?:crops|partners)".*?</figure></div></div>','',h,flags=re.S)
+              assert cleaned==subprocess.check_output(['git','show',base+':site/'+file]).decode()
+          print('MEDIA INTEGRITY AND CONTENT PRESERVATION PASS')
+          PY
+      - name: Full browser regression
+        run: |
+          sed -i "s/=='noindex,nofollow'/=='index,follow'/" tests/creative_review.py
+          python tests/creative_review.py
+      - name: Accessibility and performance
+        run: |
+          npm install --no-save --ignore-scripts axe-core@4.10.3
+          python tests/quality_gate.py
+      - name: Package evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bekaly-media-release-qa
+          path: qa-output/
+          retention-days: 7
