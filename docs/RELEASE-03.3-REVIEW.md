@@ -1,0 +1,20 @@
+# BEKALY Release 03.3 — REVIEW ONLY
+Date: 2026-12-11. Founder approved development scope, not publication.
+Production source of truth: bekaly-production @ 6b0f2df28960fd181be0881af9ea47da7f098c86. Cloudflare Pages serves site/. Root index.html on main is historical; do not edit or deploy it. Preserve all prior branches and rollback history.
+
+## Candidate
+- EN/TR contact cards: meeting request by prefilled corporate email (time zone and platform), WhatsApp contact request by email, founder's publicly identified LinkedIn profile (not a company page). No messages, bookings or invitations sent by this change. Existing three stakeholder mailto links preserved. No new tracking, embedded widgets, forms or images.
+- Confirmed corporate inbox: info@bekaly.org (MOS-D004). LinkedIn founder profile: https://www.linkedin.com/in/musaengin (existing historical website and matching public profile); confirm final publication approval.
+- Direct WhatsApp: corporate number ownership, consent, and click-to-chat endpoint still unverified (MOS-A024). Do not enable until confirmed. Direct appointment scheduling: corporate Workspace booking page ownership, availability across calendars, time zone, event duration, cancellation, confirmation, and Meet/Teams routing must be verified (MOS-A025). A mailto request is NOT a booking. Do not create appointments or send external messages during QA.
+- Corporate status and contact privacy: interim plain-language disclosure; the definitive legal data-controller identity, legal basis, retention, recipients, transfers, rights and application procedure, server/cookie inventory, and Turkish legal review remain open. Do not present as a completed statutory notice. No claim of established distribution rights or registered catalogue.
+- Editorial refinement: supplier heading and two-way discovery language; TR process title grammar. Protected hero HTML, logo, name, founder bio and existing visual assets unchanged. No new media, no private origin disclosure. Existing asset rights evidence and manual accessibility remain MOS-A022. No legal or ownership certification claimed.
+- Preview noindex/nofollow and robots disallow; noindex is not access control. Do not deploy or share sensitive information in public GitHub artifacts.
+
+## Release gate (NOT authorised now)
+1. Review exact diff; verify direct channel ownership and booking end-to-end, legal text and visual rights; approve exact final TR/EN copy and manual physical-device/keyboard/contrast/assistive-technology tests. Decide on direct channels or email-only fallback explicitly.
+2. On a separate release-preparation commit only, after written publication approval, restore index/follow in both pages and production robots.txt; remove review-only X-Robots-Tag; update production smoke expectation for current intentional mailto links (candidate currently 8 per page, original 5), retain email opt-out and no-transform checks. Re-run tests on the final production-shaped bundle. Do not bypass the existing production guard.
+3. Verify production still at the expected SHA. Fast-forward/merge only the approved commit into bekaly-production, with explicit approval and a fresh rollback reference. Never deploy from main or the review branch. Existing production workflow is intentionally unchanged in 03.3 review.
+4. Verify public HTTPS, canonical EN/TR and redirects, normalized HTML and resource SHA-256, email links, SEO, headers, and real mobile interaction. If failed, stop and restore the last known good exact bundle (03.2 SHA above), by reviewed revert commit on production or authorised Cloudflare rollback, followed by independent live verification. No force push or DNS/email changes.
+
+## Tests
+Review-only GitHub Actions: no deploy action, no deployment credentials; local HTTP browser QA and optional read-only HTTPS comparison against the immutable production baseline. Artifacts contain preview screenshots and test JSON. Automated checks do not replace physical-device, manual contrast/ARIA, rights or legal review.
