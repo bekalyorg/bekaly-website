@@ -1,0 +1,61 @@
+name: BEKALY Release 03.3 Review (no deployment)
+on:
+  push:
+    branches: [development/release-03-3]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.ref == 'refs/heads/development/release-03-3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser environment
+        run: |
+          pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium firefox webkit
+      - name: Existing visual and functional regression
+        run: python tests/creative_review.py
+      - name: Install accessibility scanner
+        if: always()
+        run: npm install --no-save --ignore-scripts axe-core@4.10.3
+      - name: Accessibility, security, SEO and performance
+        if: always()
+        run: python tests/quality_gate.py
+      - name: Release 03.3 targeted regression
+        if: always()
+        run: python tests/release_03_3.py
+      - name: Package local preview and test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bekaly-release-03-3-review
+          path: |
+            qa-output/
+            site/
+            docs/RELEASE-03.3-REVIEW.md
+          retention-days: 14
+  live_read_only:
+    if: github.ref == 'refs/heads/development/release-03-3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compare live site with immutable Release 03.2
+        run: python3 tests/live_audit_03_2.py
+      - name: Save read-only evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bekaly-live-audit-03-2
+          path: qa-output/live-audit-03.2.json
+          retention-days: 14
