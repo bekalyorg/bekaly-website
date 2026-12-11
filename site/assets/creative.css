@@ -451,3 +451,5 @@ footer strong{font-size:16px}
 .map-select:focus-visible,#map-reset:focus-visible,.tech-choice:focus-visible{outline:3px solid #18563d;outline-offset:3px}
 @media(max-width:950px){.r33-channel-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.r33-channel,.r33-privacy{padding:14px}}
+
+.map-select,#map-reset,.tech-choice{min-height:44px;touch-action:manipulation}
