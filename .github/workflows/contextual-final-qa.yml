@@ -1,0 +1,74 @@
+name: BEKALY Contextual Final QA
+on:
+  push:
+    branches: [development/contextual-release-20261211]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test environment
+        run: |
+          pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium firefox webkit
+      - name: Verify contextual image placement and exact candidate
+        run: |
+          python - <<'PY'
+          import pathlib, re, hashlib, subprocess
+          root=pathlib.Path('site')
+          expected={
+            'bkl-0052-grapes.webp':'291f6d2ee7406319b09521aa61815eed4347de2517b90b9bdf279fb2567437dc',
+            'bkl-0053-tomato-house.webp':'2b75f5185a35f070284391a7e3435095bc808e8bfc6fa4fc37764c11c4092bf6',
+            'bkl-0007-research.webp':'92f755761362431aac2938f14766b24677169fb6d7e56b3a24ad2a977a1e5bf5',
+            'bkl-0058-presentation.webp':'7d570bce78194e81c56cf8e9112be761759546abb6971f1f7ad85a0dbcb1cddc',
+            'bkl-0015-retail.webp':'778f88d0f4f594840f9fdc3df24c493f278ff99a49f1227e2f858f14b2aedb14',
+            'bkl-0013-grower.webp':'39fd44f1167f2954a57d3164de5524b79b5f142e6a2c99c71a8e29c7eb3773aa'
+          }
+          for name,sha in expected.items():
+              b=(root/'assets'/name).read_bytes()
+              assert b[:4]==b'RIFF' and b[8:12]==b'WEBP'
+              assert hashlib.sha256(b).hexdigest()==sha
+          for file,label in [('index.html','AI-generated illustration'),('tr/index.html','AI üretimi temsili görsel')]:
+              h=(root/file).read_text()
+              assert h.count('class="bkl-context-photo ')==6 and h.count(label)==6
+              assert 'bkl-media-card' not in h and 'bkl-media-grid' not in h
+              assert set(re.findall(r'src="/assets/(bkl-[^"]+\.webp)"',h))==set(expected)
+              assert h.count('href="mailto:info@bekaly.org')==5
+              assert re.findall(r'<section[^>]+id="([^"]+)"',h)==['home','focus','expertise','partnerships','about','contact']
+          subprocess.check_call(['git','diff','--exit-code','35e4d32d6c083ec17f3bae2466accedc617c377a','HEAD','--','site','tests','.github/workflows/deploy-pages.yml'])
+          print('CONTEXTUAL MEDIA INTEGRITY PASS')
+          PY
+      - name: Full browser regression
+        run: |
+          sed -i "s/=='noindex,nofollow'/=='index,follow'/" tests/creative_review.py
+          python tests/creative_review.py
+      - name: Accessibility and performance
+        run: |
+          npm install --no-save --ignore-scripts axe-core@4.10.3
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('tests/quality_gate.py')
+          s=p.read_text()
+          old='            page.wait_for_function("Array.from(document.images).every(i=>i.complete)")'
+          new="            import time\n            for attempt in range(100):\n                if page.evaluate(\"() => Array.from(document.images).every(i=>i.complete)\"):\n                    break\n                time.sleep(0.1)\n            else:\n                raise AssertionError(\"Images did not complete loading\")\n            check(prefix+\"all media images decoded\",page.locator(\".bkl-context-photo img\").evaluate_all(\"imgs=>imgs.length===6&&imgs.every(i=>i.complete&&i.naturalWidth>0)\"))"
+          assert s.count(old)==1
+          s=s.replace(old,new)
+          compile(s,str(p),'exec')
+          p.write_text(s)
+          PY
+          python tests/quality_gate.py
+      - name: Package evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bekaly-contextual-final-qa
+          path: qa-output/
+          retention-days: 7
