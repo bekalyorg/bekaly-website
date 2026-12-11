@@ -437,14 +437,18 @@ footer strong{font-size:16px}
 .hero .r3-bridge,.hero .hero-copy .lead,.hero .hero-copy h1,.hero .hero-copy a.textlink{background-color:rgba(255,255,255,.94)}
 .hero .hero-copy a.textlink{color:#18563d}
 
-/* Media release 2026-12-11 — AI illustration galleries, no layout or JS dependencies. */
-.bkl-media{margin-top:clamp(24px,4vw,42px);color:#123449}
-.bkl-media h4{font-size:clamp(21px,2.4vw,30px);line-height:1.2;margin:0 0 8px;color:#123449}
-.bkl-media-note{font-size:14px;line-height:1.55;color:#39564b;max-width:75ch;margin:0 0 18px}
-.bkl-media-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.bkl-media-partners .bkl-media-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.bkl-media-card{margin:0;min-width:0;overflow:hidden;border:1px solid #cadbd1;border-radius:9px;background:#fff}
-.bkl-media-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#e5efdf}
-.bkl-media-card figcaption{color:#123449;font-weight:600;font-size:15px;line-height:1.35;padding:13px 14px;overflow-wrap:anywhere}
-@media(max-width:950px){.bkl-media-grid,.bkl-media-partners .bkl-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.bkl-media-grid,.bkl-media-partners .bkl-media-grid{grid-template-columns:1fr;gap:12px}}
+/* Contextual photography — integrated into existing content, never a gallery. */
+.bkl-context-photo{position:relative;display:block;min-width:0;margin:0;overflow:hidden;background:#dce8df}
+.bkl-context-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.bkl-context-photo figcaption{position:absolute;right:8px;bottom:8px;background:#fff;color:#183b31;border-radius:3px;padding:4px 7px;font-size:11px;line-height:1.4;letter-spacing:0;font-weight:500;max-width:calc(100% - 16px)}
+.bkl-crop-photo{width:100%;height:clamp(180px,20vw,280px)}
+.bkl-crop-photo img{object-position:center 48%}
+.bkl-tech-intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:24px;align-items:center;margin:0 0 18px}
+.bkl-tech-intro p{margin:0;max-width:65ch}
+.bkl-science-photo{width:100%;height:clamp(140px,13vw,180px);border-radius:7px}
+.partner-main .bkl-partner-photo{grid-row:1;grid-column:2;align-self:stretch;min-height:320px}
+.partner-main .bkl-partner-photo img{position:absolute;inset:0;object-position:46% center}
+.partner-secondary .bkl-partner-photo{width:100%;height:clamp(180px,16vw,230px)}
+.partner-secondary .bkl-partner-photo img{object-position:center 47%}
+@media(max-width:950px){.partner-main .bkl-partner-photo{grid-column:1;grid-row:1;min-height:0;height:auto;aspect-ratio:16/8;max-height:300px}.bkl-tech-intro{gap:16px}}
+@media(max-width:600px){.bkl-tech-intro{grid-template-columns:1fr;gap:14px}.bkl-science-photo,.bkl-crop-photo{height:auto;aspect-ratio:16/9}.partner-main .bkl-partner-photo{aspect-ratio:16/9}.partner-secondary .bkl-partner-photo{height:auto;aspect-ratio:16/9}.bkl-context-photo figcaption{font-size:10px}}
