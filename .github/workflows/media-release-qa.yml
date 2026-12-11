@@ -60,6 +60,22 @@ jobs:
       - name: Accessibility and performance
         run: |
           npm install --no-save --ignore-scripts axe-core@4.10.3
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('tests/quality_gate.py')
+          s=p.read_text()
+          old='            page.wait_for_function("Array.from(document.images).every(i=>i.complete)")'
+          new='''            import time
+            for attempt in range(100):
+                if page.evaluate("() => Array.from(document.images).every(i=>i.complete)"):
+                    break
+                time.sleep(0.1)
+            else:
+                raise AssertionError("Images did not complete loading")
+            check(prefix+"all media images decoded",page.locator(".bkl-media-card img").evaluate_all("imgs=>imgs.length===10&&imgs.every(i=>i.complete&&i.naturalWidth>0)"))'''
+          assert s.count(old)==1
+          p.write_text(s.replace(old,new))
+          PY
           python tests/quality_gate.py
       - name: Package evidence
         if: always()
