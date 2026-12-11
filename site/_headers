@@ -1,4 +1,5 @@
 /*
+  X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
@@ -8,6 +9,3 @@
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /tr/
   Cache-Control: public, max-age=0, must-revalidate, no-transform
-
-/*
-  X-Robots-Tag: noindex, nofollow
