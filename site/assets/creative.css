@@ -436,3 +436,18 @@ footer strong{font-size:16px}
 .hero .hero-copy h1,.hero .hero-copy .lead{color:#061e35}
 .hero .r3-bridge,.hero .hero-copy .lead,.hero .hero-copy h1,.hero .hero-copy a.textlink{background-color:rgba(255,255,255,.94)}
 .hero .hero-copy a.textlink{color:#18563d}
+
+/* Release 03.3 — review-only contact and keyboard refinements. */
+.r33-founder-link{margin-top:18px}
+.r33-channel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1000px;margin-top:22px}
+.r33-channel{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:48px;padding:18px;border:1px solid #95b8a5;border-radius:8px;background:#103b2c;color:#fff;text-decoration:none;overflow-wrap:anywhere}
+.r33-channel span{color:#e0eddf;font-size:15px;line-height:1.5}
+.r33-channel:hover{background:#09283d;color:#fff}
+.r33-privacy{max-width:1000px;margin:24px 0 0;padding:16px;border:1px solid #95b8a5;border-radius:8px;color:#fff;background:#103b2c}
+.r33-privacy summary{cursor:pointer;font-weight:650;color:#fff;min-height:44px;padding:8px 0}
+.r33-privacy p{color:#e0eddf;line-height:1.65}
+.r33-privacy a{color:#fff;text-decoration:underline;overflow-wrap:anywhere}
+.r33-channel:focus-visible,.r33-privacy :focus-visible{outline:3px solid #f4df7c;outline-offset:3px}
+.map-select:focus-visible,#map-reset:focus-visible,.tech-choice:focus-visible{outline:3px solid #18563d;outline-offset:3px}
+@media(max-width:950px){.r33-channel-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.r33-channel,.r33-privacy{padding:14px}}
