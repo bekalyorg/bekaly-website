@@ -44,6 +44,8 @@ jobs:
           import urllib.request, urllib.error, time, hashlib, pathlib, difflib
           root = 'https://www.bekaly.org'
           files = {'/':'index.html','/tr/':'tr/index.html','/robots.txt':'robots.txt','/sitemap.xml':'sitemap.xml','/assets/creative.css':'assets/creative.css','/assets/site.js':'assets/site.js'}
+          files.update({f'/assets/{p.name}':f'assets/{p.name}' for p in sorted(pathlib.Path('site/assets').glob('bkl-*.webp'))})
+          assert len([p for p in files if p.endswith('.webp')]) == 10, 'media release asset count'
           def get(path):
               req = urllib.request.Request(root+path,headers={'User-Agent':'BEKALY release verification','Cache-Control':'no-cache','Accept-Encoding':'identity'})
               return urllib.request.urlopen(req,timeout=15)

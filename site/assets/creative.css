@@ -436,3 +436,15 @@ footer strong{font-size:16px}
 .hero .hero-copy h1,.hero .hero-copy .lead{color:#061e35}
 .hero .r3-bridge,.hero .hero-copy .lead,.hero .hero-copy h1,.hero .hero-copy a.textlink{background-color:rgba(255,255,255,.94)}
 .hero .hero-copy a.textlink{color:#18563d}
+
+/* Media release 2026-12-11 — AI illustration galleries, no layout or JS dependencies. */
+.bkl-media{margin-top:clamp(24px,4vw,42px);color:#123449}
+.bkl-media h4{font-size:clamp(21px,2.4vw,30px);line-height:1.2;margin:0 0 8px;color:#123449}
+.bkl-media-note{font-size:14px;line-height:1.55;color:#39564b;max-width:75ch;margin:0 0 18px}
+.bkl-media-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bkl-media-partners .bkl-media-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bkl-media-card{margin:0;min-width:0;overflow:hidden;border:1px solid #cadbd1;border-radius:9px;background:#fff}
+.bkl-media-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#e5efdf}
+.bkl-media-card figcaption{color:#123449;font-weight:600;font-size:15px;line-height:1.35;padding:13px 14px;overflow-wrap:anywhere}
+@media(max-width:950px){.bkl-media-grid,.bkl-media-partners .bkl-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.bkl-media-grid,.bkl-media-partners .bkl-media-grid{grid-template-columns:1fr;gap:12px}}
