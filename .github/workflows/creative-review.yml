@@ -1,12 +1,12 @@
 name: BEKALY Creative Review QA
 on:
   push:
-    branches: [development/fresh-start-creative]
+    branches: [development/fresh-start-creative, development/creative-direction-v2-20261212]
 permissions:
   contents: read
 jobs:
   qa:
-    if: github.ref == 'refs/heads/development/fresh-start-creative'
+    if: github.ref == 'refs/heads/development/fresh-start-creative' || github.ref == 'refs/heads/development/creative-direction-v2-20261212'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

@@ -71,8 +71,8 @@ with sync_playwright() as pw:
                     check(prefix+'map resets',page.locator('#market-map').get_attribute('viewBox')==original_view)
                     check(prefix+'shared technology families',page.locator('.bkl-tech-families span').count()==7 and page.locator('.tech-choice').count()==0)
                     check(prefix+'integrated plant concept',page.locator('.bkl-plant-core svg[role=img]').count()==1)
-                    check(prefix+'focus provinces',page.locator('.bkl-focus-province').count()==3)
-                    for city,label in [('manisa','Manisa'),('denizli','Denizli'),('mugla','Muğla'),('antalya','Antalya')]:
+                    check(prefix+'focus provinces',page.locator('.bkl-focus-province').count()==7)
+                    for city,label in [('manisa','Manisa'),('denizli','Denizli'),('kinik','Kınık'),('demre','Demre'),('kumluca','Kumluca'),('aksu','Aksu'),('serik','Serik'),('antalya','Antalya')]:
                         page.locator('.map-select[data-city="'+city+'"]').click()
                         check(prefix+'focus map '+city,page.locator('.map-select[data-city="'+city+'"]').get_attribute('aria-pressed')=='true' and page.locator('#map-status').inner_text().split(' — ')[0]==label)
                     page.locator('#map-reset').click()

@@ -27,7 +27,7 @@ jobs:
           grep -Fq 'content="index,follow" name="robots"' site/tr/index.html
           grep -Fxq 'Allow: /' site/robots.txt
           grep -Fxq 'Sitemap: https://www.bekaly.org/sitemap.xml' site/robots.txt
-          if grep -Eqi 'beykonak|kumluca' site/index.html site/tr/index.html; then exit 1; fi
+          if grep -Eqi 'beykonak' site/index.html site/tr/index.html; then exit 1; fi
           if grep -Fq 'table-grapes.webp' site/index.html site/tr/index.html site/assets/site.css site/assets/creative.css; then exit 1; fi
           rm -f site/assets/table-grapes.webp
           test ! -e site/assets/table-grapes.webp
@@ -44,7 +44,7 @@ jobs:
           import urllib.request, urllib.error, time, hashlib, pathlib, difflib
           root = 'https://www.bekaly.org'
           files = {'/':'index.html','/tr/':'tr/index.html','/robots.txt':'robots.txt','/sitemap.xml':'sitemap.xml','/assets/creative.css':'assets/creative.css','/assets/site.js':'assets/site.js'}
-          selected=('bkl-0052-grapes.webp','bkl-0053-tomato-house.webp','bkl-0007-research.webp','bkl-0058-presentation.webp','bkl-0015-retail.webp','bkl-0013-grower.webp')
+          selected=('bkl-0052-grapes.webp','bkl-0053-tomato-house.webp','bkl-0054-tomato-flower.webp','bkl-0055-pepper-house.webp','bkl-0057-warehouse.webp','bkl-0051-vineyard.webp')
           files.update({f'/assets/{name}':f'assets/{name}' for name in selected})
           assert len([p for p in files if p.endswith('.webp')]) == 6, 'contextual media asset count'
           def get(path):
