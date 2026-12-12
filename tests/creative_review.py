@@ -34,6 +34,9 @@ with sync_playwright() as pw:
                     visible=len(page.locator('main').inner_text().split()); reduction=1-visible/len(baseline);densities.append(dict(engine=engine,lang=lang,width=width,before=len(baseline),after=visible,reduction=reduction))
                     check(prefix+'visible words reduced >=60%',reduction>=.60,dict(before=len(baseline),after=visible,reduction=reduction))
                     check(prefix+'no horizontal overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
+                    check(prefix+'heritage picture and copy alignment',page.evaluate('''()=>{const a=document.querySelector('.v4-heritage-photo').getBoundingClientRect(),b=document.querySelector('.v4-heritage-copy').getBoundingClientRect();return innerWidth>700 ? a.right<=b.left+1&&Math.abs(a.top-b.top)<200&&a.height>=420 : a.bottom<=b.top+1}'''))
+                    if width<=700:
+                        check(prefix+'mobile role media and copy share a row',page.locator('.v4-role').evaluate_all('''ns=>ns.every(n=>{const a=n.querySelector('figure').getBoundingClientRect(),b=n.querySelector('.v4-role-copy').getBoundingClientRect();return Math.abs(a.top-b.top)<2&&a.right<=b.left+1})'''))
                     if width in [1440,390]:
                         check(prefix+'primary CTA initial viewport',page.locator('[data-content="hero.cta"]').evaluate('(e)=>{const r=e.getBoundingClientRect();return r.top>=0 && r.bottom<=innerHeight}'))
                     check(prefix+'supplier CTA',page.locator('[data-content="hero.cta"]').get_attribute('href')=='#suppliers')
