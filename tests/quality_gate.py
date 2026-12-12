@@ -43,7 +43,14 @@ with sync_playwright() as pw:
             page.emulate_media(reduced_motion='reduce')
             check(prefix+'reduced motion',page.evaluate("getComputedStyle(document.querySelector('.opening-art')).animationName==='none'&&getComputedStyle(document.documentElement).scrollBehavior==='auto'"))
             page.locator('img[loading=lazy]').evaluate_all("imgs=>imgs.forEach(i=>i.loading='eager')")
-            page.wait_for_function("Array.from(document.images).every(i=>i.complete)")
+            import time
+            for attempt in range(100):
+                if page.evaluate("() => Array.from(document.images).every(i=>i.complete)"):
+                    break
+                time.sleep(0.1)
+            else:
+                raise AssertionError("Images did not complete loading")
+            check(prefix+"all media images decoded",page.locator(".bkl-context-photo img").evaluate_all("imgs=>imgs.length===6&&imgs.every(i=>i.complete&&i.naturalWidth>0)"))
             metrics=page.evaluate("""()=>({domContentLoaded:Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd),load:Math.round(performance.getEntriesByType('navigation')[0].loadEventEnd),transferBytes:performance.getEntriesByType('resource').reduce((s,r)=>s+r.transferSize,0),resourceCount:performance.getEntriesByType('resource').length,externalResources:performance.getEntriesByType('resource').filter(r=>!r.name.startsWith(location.origin+'/')).map(r=>r.name)})""")
             check(prefix+'all resources local',not metrics['externalResources'])
             check(prefix+'local transfer budget 1.5 MB',metrics['transferBytes']<=1500000,metrics['transferBytes'])

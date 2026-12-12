@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path.cwd()
 OUT=ROOT/'qa-output'
 OUT.mkdir(exist_ok=True)
-BASE='e878a27a697a3606c0a167beed98c585a9bcd2ed'
+BASE='35e4d32d6c083ec17f3bae2466accedc617c377a'
 class Handler(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(ROOT/'site')))
@@ -31,7 +31,7 @@ with sync_playwright() as pw:
             original_page.set_content(original)
             before=values(original_page)
             original_page.close()
-            for width in [1440,390,320]:
+            for width in [1440,768,390,320]:
                 prefix=f'{engine} {lang} {width} '
                 page=browser.new_page(viewport={'width':width,'height':900 if width==1440 else 844},reduced_motion='reduce')
                 errors=[]; failed=[]
@@ -47,7 +47,7 @@ with sync_playwright() as pw:
                     check(prefix+'controls named group',page.locator('.controls[role=group][aria-label]').count()==1)
                     check(prefix+'unverified grape photo not requested',page.evaluate("!performance.getEntriesByType('resource').some(r=>r.name.endsWith('/table-grapes.webp'))"))
                     check(prefix+'six expertise',page.locator('.expert').count()==6)
-                    check(prefix+'five steps',page.locator('.step').count()==5)
+                    check(prefix+'six project stages',page.locator('.step').count()==6)
                     check(prefix+'no horizontal overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
                     after=values(page)
                     # Intentional founder-approved content revision (MOS-C027-C034); preserve protected factual items and verify new narrative contract.
@@ -56,7 +56,7 @@ with sync_playwright() as pw:
                     check(prefix+'private origin excluded',not any(k in current for k in ['about.name.geo','about.name.story']))
                     check(prefix+'focus chapter contract',all(page.locator('#'+x).count()==1 for x in ['market-focus','crop-focus','product-focus']))
                     check(prefix+'four solution functions',page.locator('.r3-functions article').count()==4)
-                    check(prefix+'five product layers',page.locator('.r3-product .r3-layer').count()==5)
+                    check(prefix+'three product layers',page.locator('.r3-product .r3-layer').count()==3)
                     check(prefix+'four value perspectives',page.locator('.r3-perspectives article').count()==4)
                     check(prefix+'three organisation profiles',page.locator('.org-grid article').count()==3)
                     check(prefix+'three role contacts',page.locator('.r3-contact-roles a[href^="mailto:info@bekaly.org?subject="]').count()==3)
@@ -69,18 +69,22 @@ with sync_playwright() as pw:
                     check(prefix+'map zoom',page.locator('#market-map').get_attribute('viewBox')!=original_view and page.locator('.map-select[data-city="izmir"]').get_attribute('aria-pressed')=='true')
                     page.locator('#map-reset').click()
                     check(prefix+'map resets',page.locator('#market-map').get_attribute('viewBox')==original_view)
-                    question_before=page.locator('.r3-tech-question').first.inner_text()
-                    page.locator('.tech-choice').last.click()
-                    check(prefix+'technology selection',page.locator('.tech-choice').last.get_attribute('aria-pressed')=='true' and page.locator('.tech-choice').first.get_attribute('aria-pressed')=='false')
-                    check(prefix+'technology questions change',page.locator('.r3-tech-question').first.inner_text()!=question_before and page.locator('.r3-tech-question').count()==4)
+                    check(prefix+'shared technology families',page.locator('.bkl-tech-families span').count()==7 and page.locator('.tech-choice').count()==0)
+                    check(prefix+'integrated plant concept',page.locator('.bkl-plant-core svg[role=img]').count()==1)
+                    check(prefix+'focus provinces',page.locator('.bkl-focus-province').count()==3)
+                    for city,label in [('manisa','Manisa'),('denizli','Denizli'),('mugla','Muğla'),('antalya','Antalya')]:
+                        page.locator('.map-select[data-city="'+city+'"]').click()
+                        check(prefix+'focus map '+city,page.locator('.map-select[data-city="'+city+'"]').get_attribute('aria-pressed')=='true' and page.locator('#map-status').inner_text().split(' — ')[0]==label)
+                    page.locator('#map-reset').click()
+                    check(prefix+'six images contextual',page.locator('.bkl-context-photo img').count()==6 and page.locator('.bkl-media-card').count()==0)
+                    check(prefix+'partner propositions',all(page.locator('#'+x+' .partner-copy h3').is_visible() for x in ['suppliers','sales-partners','growers']))
                     check(prefix+'stakeholder ecosystem',page.locator('.r3-ecosystem svg[role=img]').count()==1)
                     check(prefix+'organisation equal top border',page.locator('.org-grid article').evaluate_all('nodes=>new Set(nodes.map(n=>getComputedStyle(n).borderTopColor)).size===1'))
-                    page.locator('.tech-choice').first.click()
                     page.evaluate('window.scrollTo(0,0)')
                     page.locator('img[loading=lazy]').evaluate_all("imgs=>imgs.forEach(i=>i.loading='eager')")
                     page.wait_for_function("Array.from(document.images).every(i=>i.complete)")
                     check(prefix+'all images load',page.locator('img').evaluate_all("(imgs)=>imgs.every(i=>i.complete&&i.naturalWidth>0)"))
-                    check(prefix+'noindex',page.locator('meta[name=robots]').get_attribute('content')=='noindex,nofollow')
+                    check(prefix+'production indexing',page.locator('meta[name=robots]').get_attribute('content')=='index,follow')
                     check(prefix+'all anchors resolve',page.locator('a[href^="#"]').evaluate_all("(links)=>links.every(a=>a.hash&&document.getElementById(decodeURIComponent(a.hash.slice(1))))"))
                     if width<1100:
                         page.locator('#menuToggle').click()
