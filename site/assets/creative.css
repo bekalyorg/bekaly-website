@@ -452,3 +452,24 @@ footer strong{font-size:16px}
 .partner-secondary .bkl-partner-photo img{object-position:center 47%}
 @media(max-width:950px){.partner-main .bkl-partner-photo{grid-column:1;grid-row:1;min-height:0;height:auto;aspect-ratio:16/8;max-height:300px}.bkl-tech-intro{gap:16px}}
 @media(max-width:600px){.bkl-tech-intro{grid-template-columns:1fr;gap:14px}.bkl-science-photo,.bkl-crop-photo{height:auto;aspect-ratio:16/9}.partner-main .bkl-partner-photo{aspect-ratio:16/9}.partner-secondary .bkl-partner-photo{height:auto;aspect-ratio:16/9}.bkl-context-photo figcaption{font-size:10px}}
+
+/* Strategic content release — integrated plant concept, shared technologies and project model. */
+.bkl-map-legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 20px 12px;font-size:13px;color:#39564b}
+.bkl-map-legend span{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.bkl-hub-key{background:#124932;box-shadow:0 0 0 3px #c4ddce}
+.bkl-area-key{background:#aa641c}
+.r3-map .bkl-focus-province{fill:#a86118;r:3.5px;stroke:#fff;stroke-width:1.1;paint-order:normal}
+.r3-hubs .r3-tags{margin-bottom:0}.r3-hubs .r3-tags .r3-control{font-size:13px}
+.r3-functions{grid-template-columns:minmax(0,1fr) minmax(128px,.63fr) minmax(0,1fr);grid-template-rows:auto auto;gap:12px;align-items:stretch}
+.r3-functions article{padding:20px}.r3-functions article p{font-size:15px;line-height:1.55;margin:0}
+.r3-functions article:nth-child(1){grid-area:1/1}.r3-functions article:nth-child(2){grid-area:2/1}.r3-functions article:nth-child(3){grid-area:1/3}.r3-functions article:nth-child(4){grid-area:2/3}
+.bkl-plant-core{grid-area:1/2/3/3;margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 0}
+.bkl-plant-core svg{width:100%;max-width:210px;height:auto;display:block}
+.bkl-plant-core figcaption{font-size:14px;color:#18563d;font-weight:600;text-align:center;overflow-wrap:anywhere}
+.bkl-tech-families{gap:9px;margin:18px 0}.bkl-tech-families>span{font-size:15px;padding:9px 14px}
+.bkl-product-note{margin-top:16px}.bkl-project-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border:0}
+.bkl-project-steps .step{border:1px solid #c9d9ce;border-top:3px solid #18563d;border-radius:8px;padding:24px;background:white;min-width:0}
+.bkl-project-steps .step:before{display:none}
+.bkl-partner-pledge{font-weight:600;color:#18563d;font-size:clamp(19px,2vw,27px);margin:0 0 16px}
+@media(max-width:950px){.r3-functions{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto}.bkl-plant-core{grid-area:1/1/2/3;flex-direction:row}.bkl-plant-core svg{width:120px}.r3-functions article:nth-child(1){grid-area:2/1}.r3-functions article:nth-child(2){grid-area:2/2}.r3-functions article:nth-child(3){grid-area:3/1}.r3-functions article:nth-child(4){grid-area:3/2}.bkl-project-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.r3-functions{grid-template-columns:1fr;grid-template-rows:auto}.bkl-plant-core{grid-area:auto;grid-row:1}.r3-functions article:nth-child(n){grid-area:auto}.r3-functions article{padding:16px}.bkl-project-steps{grid-template-columns:1fr;padding-left:0}.bkl-project-steps .step{padding:18px}.bkl-map-legend{margin-inline:12px}}
